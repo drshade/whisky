@@ -23,6 +23,11 @@ in  W.Whisky::{
         boughtWhere = Some "Gall & Gall, Amsterdam",
         boughtWhen = Some "2026-08-22"
       },
+      tasting = Some W.Tasting::{
+        rating = 90,
+        confidence = W.Confidence.Normal,
+        summary = "One of my favourites."
+      },
       wishlist = Some W.Wishlist::{
         priority = W.Priority.High,
         price = { amount = 55, currency = W.Currency.Eur },

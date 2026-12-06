@@ -74,13 +74,12 @@
       | SinglePotStill
       | Wheated
       >.Blend
-  , tasting =
-      None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
-        , summary : Text
-        }
+  , tasting = Some
+    { confidence = < Low | Normal >.Normal
+    , journal = None Text
+    , rating = 90
+    , summary = "One of my favourites."
+    }
   , wishlist = Some
     { claudePick = True
     , market = < NlEu | Sa >.NlEu

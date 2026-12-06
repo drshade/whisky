@@ -10,7 +10,7 @@ in  W.Whisky::{
       abv = 43.0,
       ownership = Some W.Ownership::{ status = W.Status.Open },
       tasting = Some W.Tasting::{
-        rating = 91,
+        rating = 88,
         confidence = W.Confidence.Normal,
         summary = "sweet, deep, aniseed, warm toffee, Christmas spices — perfectly balanced; grain whisky character comes through in the anise/fennel notes; complex in a way grain whisky has no right to be",
         journal = Some "journal/2026-05-29-compass-box-hedonism.md"

@@ -77,7 +77,7 @@
   , tasting = Some
     { confidence = < Low | Normal >.Normal
     , journal = Some "journal/2026-05-29-compass-box-hedonism.md"
-    , rating = 91
+    , rating = 88
     , summary =
         "sweet, deep, aniseed, warm toffee, Christmas spices — perfectly balanced; grain whisky character comes through in the anise/fennel notes; complex in a way grain whisky has no right to be"
     }
