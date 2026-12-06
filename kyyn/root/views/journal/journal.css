@@ -1,9 +1,26 @@
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
-body { margin: 0; }
-main { max-width: 62rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 3rem); }
-label { display: block; font-weight: 600; }
-input { font: inherit; margin-top: .3rem; padding: .5rem; box-sizing: border-box; width: min(100%, 28rem); }
-details { border-block-start: 1px solid GrayText; padding: .8rem 0; }
-summary { cursor: pointer; font-weight: 600; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: .9rem 0; }
-.entry-link { font-size: .9rem; }
+.journal-header h1 { margin-bottom: .75rem; }
+.journal-header p { color: #564338; margin: 0 0 1.75rem; }
+.journal-entries { display: grid; gap: .85rem; }
+.journal-card { background: #fffdf8; border-top: 3px solid #91562e; overflow-wrap: anywhere; scroll-margin-top: 1rem; }
+.journal-card summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none; }
+.journal-card summary::-webkit-details-marker { display: none; }
+.journal-card summary:hover { background: #f3eadc; }
+.journal-card summary::after { content: ''; width: .55rem; height: .55rem; border: solid #654121; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: .25rem; }
+.journal-card[open] summary::after { transform: rotate(225deg); }
+.entry-title { display: block; font: clamp(1.3rem, 3vw, 1.65rem)/1.2 Georgia, serif; }
+.entry-meta { display: block; color: #564338; font-size: .88rem; margin-top: .35rem; }
+.journal-content { border-top: 1px solid #d8cbb9; padding: 1rem 1.25rem 1.5rem; }
+.tasting-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .7rem 1rem; margin: 0 0 1.1rem; padding: .8rem 1rem; background: #f8f2e7; }
+.tasting-meta dt { color: #654121; font-weight: 650; font-size: .84rem; }
+.tasting-meta dd { margin: .15rem 0 0; }
+.entry-body { max-width: 76ch; }
+.entry-body h2, .entry-body h3, .entry-body h4 { margin: 1.3rem 0 .45rem; line-height: 1.2; }
+.entry-body p, .entry-body ul, .entry-body ol { margin: .55rem 0 .85rem; }
+.entry-body ul, .entry-body ol { display: block; padding-inline-start: 1.4rem; }
+.entry-body ul { list-style: disc; }
+.entry-body li { padding: .14rem 0; border: 0; background: transparent; }
+.entry-body blockquote { margin-inline: 0; padding-inline-start: .9rem; border-inline-start: 3px solid #91562e; }
+.entry-body pre { white-space: pre-wrap; }
+.entry-body code { background: #f3eadc; padding: .1em .25em; }
+.entry-body a, .entry-link { color: #654121; text-underline-offset: .2em; }
+.entry-actions { margin-top: 1.15rem; }

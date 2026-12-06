@@ -24,6 +24,7 @@ def main():
                 executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
             page = browser.new_page(viewport={"width": 375, "height": 810})
             page.goto(root)
+            theme = page.locator("html").evaluate("(el) => getComputedStyle(el).backgroundColor")
             for view, path, next_link in [("collection", "", "Wishlist"),
                                           ("wishlist", "wishlist/", "Collection")]:
                 rows = json.loads((site / path / (view + ".json")).read_text())
@@ -43,6 +44,7 @@ def main():
             expect(page).to_have_url(root)
             page.get_by_role("link", name="Journal").click()
             expect(page).to_have_url(urljoin(root, "journal/"))
+            assert page.locator("html").evaluate("(el) => getComputedStyle(el).backgroundColor") == theme
             journal = json.loads((site / "journal/journal.json").read_text())
             assert journal and not {"README", "_template"} & {row["id"] for row in journal}
             expect(page.get_by_role("status")).to_have_text(f"{len(journal)} of {len(journal)} entries")
@@ -54,6 +56,10 @@ def main():
             match.locator("summary").click()
             match.get_by_role("link", name="Link to this entry").click()
             expect(page.locator("details[open]")).to_have_attribute("id", "entry-" + entry["id"])
+            opened = page.locator("details[open]")
+            expect(opened.locator(".entry-title")).to_be_visible()
+            expect(opened.locator(".entry-body p").first).to_be_visible()
+            assert opened.locator(".entry-body").inner_text().strip()[0] != "#"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_role("link", name="Collection").click()
             expect(page).to_have_url(root)

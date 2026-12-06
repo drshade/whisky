@@ -4,16 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whisky tasting journal</title>
+  <link rel="stylesheet" href="../collection/collection.css">
   <link rel="stylesheet" href="./journal.css">
   <script src="/kb/kyyn.js" defer></script>
   <script src="./journal.js" defer></script>
 </head>
 <body><main>
-  <nav aria-label="Whisky views"><a href="../collection/">Collection</a> · <a href="../wishlist/">Wishlist</a> · <a aria-current="page" href="../journal/">Journal</a></nav>
-  <h1>Whisky tasting journal</h1>
-  <label for="search">Search journal entries</label>
-  <input id="search" type="search" placeholder="Bottle or tasting note">
+  <nav aria-label="Catalogue"><a href="../collection/">Collection</a> <a href="../wishlist/">Wishlist</a> · <a aria-current="page" href="../journal/">Journal</a></nav>
+  <header class="journal-header">
+    <h1>Whisky tasting journal</h1>
+    <p>Notes from the glass, newest first. Search for a bottle or a detail you remember.</p>
+  </header>
+  <div class="controls">
+    <label for="search">Search journal entries<input id="search" type="search" placeholder="Bottle or tasting note"></label>
+  </div>
   <p id="status" role="status">Loading journal…</p>
-  <div id="entries"></div>
+  <noscript>Enable JavaScript to browse the tasting journal.</noscript>
+  <div id="entries" class="journal-entries"></div>
 </main></body>
 </html>
