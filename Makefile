@@ -38,3 +38,7 @@ kyyn-build:
 
 kyyn-verify:
 	python3 scripts/render-kyyn.py --kyyn "$(KYYN)" --check
+
+.PHONY: kyyn-collection-pages
+kyyn-collection-pages:
+	python3 scripts/export-collection.py --kyyn "$(KYYN)"

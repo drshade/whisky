@@ -32,3 +32,25 @@ make kyyn-verify
 links, and compares all four generated pages against the checked-in Markdown.
 After parity is confirmed, `make kyyn-build` writes the four pages. Use a Kyyn
 evolution for subsequent edits, rather than hand-editing accepted fact files.
+
+## Browse the collection
+
+From the repository root, use the pinned host and a committed Kyyn root:
+
+```sh
+kyyn-v2 --kb kyyn root check
+kyyn-v2 --kb kyyn --json root query execute collection
+kyyn-v2 --kb kyyn web serve
+```
+
+Open `/kb/views/collection/` on the printed server address. The registered
+view calls the read-only `collection` query with unit input (`{}`). It shows
+open and sealed bottles. An absent tasting leaves the bottle unrated.
+
+For a static copy, run `make kyyn-collection-pages` (or set `KYYN` to the
+pinned executable). This exports the accepted query result and the same
+committed view into `dist/collection/`. Preview with
+`python3 -m http.server --directory dist 8000` and visit `/collection/`.
+To host on GitHub Pages, use only the contents of `dist/collection/` as the
+Pages artifact. All asset and snapshot URLs are relative to its index.
+Rebuild the artifact after accepting catalogue changes.

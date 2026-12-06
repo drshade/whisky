@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whisky collection</title>
+  <link rel="stylesheet" href="./collection.css">
+  <script src="/kb/kyyn.js" defer></script>
+  <script src="./collection.js" defer></script>
+</head>
+<body><main>
+  <h1>Whisky collection</h1>
+  <div class="controls">
+    <label>Search bottles<input id="search" type="search" placeholder="Name, distillery, region or style"></label>
+    <label>Bottle status<select id="status"><option value="">All bottles</option><option>Open</option><option>Sealed</option></select></label>
+    <label>Sort by<select id="sort"><option value="name">Bottle name</option><option value="rating">Highest rating</option><option value="region">Region</option></select></label>
+  </div>
+  <p id="summary" role="status">Loading collection…</p>
+  <noscript>Enable JavaScript to browse the collection.</noscript>
+  <ul id="bottles"></ul>
+</main></body></html>

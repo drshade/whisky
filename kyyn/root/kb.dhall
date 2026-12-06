@@ -1,5 +1,5 @@
 { model = None { provider : < OpenAI | Anthropic >, model : Text, credential : Text }
-, views = [] : List { name : Text, description : Text, path : Text }
+, views = [ { name = "collection", description = "Browse currently owned whiskies", path = "views/collection/index.html" } ]
 , schemaType = "Schema.Root"
 , schemaMetadata = "Schema.metadata"
 , validator = "Validate.validate"
@@ -9,6 +9,12 @@
     , implementation = "Catalogue.catalogue"
     , inputType = "Catalogue.Args", inputMetadata = "Schema.emptyMetadata"
     , resultType = "Catalogue.Documents", resultMetadata = "Schema.emptyMetadata"
+    }
+  , { name = "collection"
+    , description = "Currently owned bottles and their public collection fields"
+    , implementation = "Collection.collection"
+    , inputType = "Collection.Args", inputMetadata = "Schema.emptyMetadata"
+    , resultType = "Collection.Rows", resultMetadata = "Schema.emptyMetadata"
     }
   ]
 , tools = [] : List { name : Text, description : Text, implementation : Text, inputType : Text, resultType : Text }
