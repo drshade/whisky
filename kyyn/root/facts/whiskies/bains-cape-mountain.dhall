@@ -1,95 +1,95 @@
 { id = "bains-cape-mountain"
 , value =
-  { abv = "43"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Sweet citrus peel, meadowsweet, warming spice, grapefruity bitterness; relatively short but pleasant"
-      , nose = Some
-          "Grapefruit peel, custard cream, icing sugar, nutmeg, vanilla, toffee, banana, fresh pear"
-      , palate = Some
-          "Vanilla cream, fresh pear, banana, cardamom, oak, coconut cream, bright lemon; light and clean"
-      , source = "Official (Bain's) + The Whiskey Wash"
-      , summary = Some
-          "100% SA yellow maize, double-matured in first-fill ex-bourbon casks; approachable and well-balanced rather than complex"
-      }
-    ]
-  , id = "bains-cape-mountain"
+  { id = "bains-cape-mountain"
   , name = "Bain's Cape Mountain"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "James Sedgwick"
+    { name = "James Sedgwick"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.SouthAfrica
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleGrain
+  , abv = "43"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting = Some
-    { confidence = < Low | Normal >.Normal
-    , journal = Some "journal/2026-06-01-bains-cape-mountain.md"
-    , rating = 83
+    { rating = 83
+    , confidence = < Low | Normal >.Normal
     , summary =
         "very simple but not unpleasant; unexpectedly bourbony (ex-bourbon cask does all the talking); a touch more detail than single-note but ordinary overall — remarkable value at R280/~€14"
+    , journal = Some "journal/2026-06-01-bains-cape-mountain.md"
     }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.Sa
+    { priority = < PrHigh | PrMedium | PrLow >.PrMedium
     , price = { amount = 280, currency = < Eur | Zar >.Zar }
-    , priority = < PrHigh | PrLow | PrMedium >.PrMedium
+    , market = < NlEu | Sa >.Sa
+    , claudePick = True
     , tryFirst = False
     , why =
         "SA-trip buy — R280/~€14, exceptional price-to-quality. Tasted: ordinary but decent and totally inoffensive. At this price a no-brainer for a casual pour or guests."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Bain's) + The Whiskey Wash"
+      , summary = Some
+          "100% SA yellow maize, double-matured in first-fill ex-bourbon casks; approachable and well-balanced rather than complex"
+      , nose = Some
+          "Grapefruit peel, custard cream, icing sugar, nutmeg, vanilla, toffee, banana, fresh pear"
+      , palate = Some
+          "Vanilla cream, fresh pear, banana, cardamom, oak, coconut cream, bright lemon; light and clean"
+      , finish = Some
+          "Sweet citrus peel, meadowsweet, warming spice, grapefruity bitterness; relatively short but pleasant"
+      }
+    ]
   }
 }

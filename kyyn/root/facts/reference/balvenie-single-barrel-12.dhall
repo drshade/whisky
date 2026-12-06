@@ -1,92 +1,92 @@
 { id = "balvenie-single-barrel-12"
 , value =
-  { abv = "47.8"
-  , age = Some 12
-  , casks = [ "single first-fill ex-bourbon barrel" ]
-  , externalNotes =
-    [ { finish = Some "Lingeringly sweet"
-      , nose = Some "Honey notes overlaid with sweet fruits and subtle spices"
-      , palate = Some "Rich and complex with deep vanilla oakiness"
-      , source = "Official (Balvenie)"
-      , summary = Some
-          "One hand-picked first-fill bourbon cask per bottling, ≤300 hand-numbered bottles — the naked, cask-strength-adjacent view of the Balvenie spirit"
-      }
-    ]
-  , id = "balvenie-single-barrel-12"
+  { id = "balvenie-single-barrel-12"
   , name = "Balvenie 12 Single Barrel First Fill"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Balvenie"
+    { name = "Balvenie"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Speyside
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleMalt
+  , abv = "47.8"
+  , age = Some 12
+  , casks = [ "single first-fill ex-bourbon barrel" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist =
       None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
+        { priority : < PrHigh | PrMedium | PrLow >
         , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
+        , market : < NlEu | Sa >
+        , claudePick : Bool
         , tryFirst : Bool
         , why : Text
         }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Balvenie)"
+      , summary = Some
+          "One hand-picked first-fill bourbon cask per bottling, ≤300 hand-numbered bottles — the naked, cask-strength-adjacent view of the Balvenie spirit"
+      , nose = Some "Honey notes overlaid with sweet fruits and subtle spices"
+      , palate = Some "Rich and complex with deep vanilla oakiness"
+      , finish = Some "Lingeringly sweet"
+      }
+    ]
   }
 }

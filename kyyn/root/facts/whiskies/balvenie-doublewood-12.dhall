@@ -1,95 +1,95 @@
 { id = "balvenie-doublewood-12"
 , value =
-  { abv = "40"
-  , age = Some 12
-  , casks = [ "sherry finish" ]
-  , externalNotes =
-    [ { finish = Some
-          "Spicy and slightly drying, still sweet; medium length; soft dried fruit, subtle smoke, dried coconut, orange peel"
-      , nose = Some
-          "Honey, sultanas, grapes, fresh stone fruit, vanilla, honeysuckle, sweet almond, banana, fresh cereal"
-      , palate = Some
-          "Sweet and smooth; sherry dried fruit, nuts, nutmeg, cinnamon, bourbon vanilla; butterscotch, caramel, light oak"
-      , source = "Official (Balvenie) + The Whiskey Wash"
-      , summary = Some
-          "~10yr ex-bourbon then 9-12 months in first-fill oloroso sherry butts — gentle, approachable Speyside; benchmark introduction to Scotch"
-      }
-    ]
-  , id = "balvenie-doublewood-12"
+  { id = "balvenie-doublewood-12"
   , name = "Balvenie DoubleWood 12"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Balvenie"
+    { name = "Balvenie"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Speyside
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleMalt
+  , abv = "40"
+  , age = Some 12
+  , casks = [ "sherry finish" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
+    { priority = < PrHigh | PrMedium | PrLow >.PrMedium
     , price = { amount = 60, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrMedium
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
     , tryFirst = False
     , why =
         "Honeyed, sherry-finished, well-rounded — a characterful mainstream pick that suits me. Claude pick, seconded by Art's rec (Pay@)."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Balvenie) + The Whiskey Wash"
+      , summary = Some
+          "~10yr ex-bourbon then 9-12 months in first-fill oloroso sherry butts — gentle, approachable Speyside; benchmark introduction to Scotch"
+      , nose = Some
+          "Honey, sultanas, grapes, fresh stone fruit, vanilla, honeysuckle, sweet almond, banana, fresh cereal"
+      , palate = Some
+          "Sweet and smooth; sherry dried fruit, nuts, nutmeg, cinnamon, bourbon vanilla; butterscotch, caramel, light oak"
+      , finish = Some
+          "Spicy and slightly drying, still sweet; medium length; soft dried fruit, subtle smoke, dried coconut, orange peel"
+      }
+    ]
   }
 }

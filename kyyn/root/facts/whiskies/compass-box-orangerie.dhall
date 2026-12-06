@@ -1,93 +1,93 @@
 { id = "compass-box-orangerie"
 , value =
-  { abv = "46"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some "Orange and spice; notably short"
-      , nose = Some "Fresh orange oils, Christmas cake, ginger cake spice"
-      , palate = Some
-          "Mellow whisky with vanilla and cassia bark; zesty orange leads with clove heat behind"
-      , source = "Official (Compass Box)"
-      , summary = Some
-          "Highland malt + Fife grain infused with Navalino orange peel, Indonesian cassia bark and cloves; classified as spirit drink, now discontinued"
-      }
-    ]
-  , id = "compass-box-orangerie"
+  { id = "compass-box-orangerie"
   , name = "Orangerie"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Blender
-    , name = "Compass Box"
+    { name = "Compass Box"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Blender
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.ScotlandBlend
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.BlendedMalt
+  , abv = "46"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting = Some
-    { confidence = < Low | Normal >.Normal
-    , journal = Some "journal/2026-05-30-compass-box-orangerie.md"
-    , rating = 75
+    { rating = 75
+    , confidence = < Low | Normal >.Normal
     , summary =
         "orange-infused novelty; pleasant once the whisky emerged, but too zesty/sour"
+    , journal = Some "journal/2026-05-30-compass-box-orangerie.md"
     }
   , wishlist =
       None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
+        { priority : < PrHigh | PrMedium | PrLow >
         , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
+        , market : < NlEu | Sa >
+        , claudePick : Bool
         , tryFirst : Bool
         , why : Text
         }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Compass Box)"
+      , summary = Some
+          "Highland malt + Fife grain infused with Navalino orange peel, Indonesian cassia bark and cloves; classified as spirit drink, now discontinued"
+      , nose = Some "Fresh orange oils, Christmas cake, ginger cake spice"
+      , palate = Some
+          "Mellow whisky with vanilla and cassia bark; zesty orange leads with clove heat behind"
+      , finish = Some "Orange and spice; notably short"
+      }
+    ]
   }
 }

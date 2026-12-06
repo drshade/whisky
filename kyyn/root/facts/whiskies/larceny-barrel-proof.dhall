@@ -1,95 +1,95 @@
 { id = "larceny-barrel-proof"
 , value =
-  { abv = "62"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Lengthy, loaded with cinnamon, chocolate and robust spice; nuanced flavour fades into lingering warmth"
-      , nose = Some
-          "Honey bun, angel food cake, apple pie à la mode; toasted bread, maple, cinnamon, butterscotch, ripe banana, untoasted marshmallow"
-      , palate = Some
-          "Crème brûlée, chocolate, drizzled caramel, honey-roasted peanuts, lashings of baking spice, molasses, fig, hazelnut, pecan praline"
-      , source = "Whisky Advocate (95 pts, Whisky of the Year 2020)"
-      , summary = Some
-          "Wheated barrel-proof bourbon, 3 batches/year — WA Whisky of the Year 2020; exceptional value: rich bakery sweetness, chocolate depth and long spicy finish"
-      }
-    ]
-  , id = "larceny-barrel-proof"
+  { id = "larceny-barrel-proof"
   , name = "Larceny Barrel Proof"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Heaven Hill"
+    { name = "Heaven Hill"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Kentucky
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.Wheated
+  , abv = "62"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
+    { priority = < PrHigh | PrMedium | PrLow >.PrMedium
     , price = { amount = 90, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrMedium
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
     , tryFirst = False
     , why =
         "Wheated barrel-proof — sweeter + strong + layered (all my levers). Allocated/pricey but gettable via EU specialists."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Whisky Advocate (95 pts, Whisky of the Year 2020)"
+      , summary = Some
+          "Wheated barrel-proof bourbon, 3 batches/year — WA Whisky of the Year 2020; exceptional value: rich bakery sweetness, chocolate depth and long spicy finish"
+      , nose = Some
+          "Honey bun, angel food cake, apple pie à la mode; toasted bread, maple, cinnamon, butterscotch, ripe banana, untoasted marshmallow"
+      , palate = Some
+          "Crème brûlée, chocolate, drizzled caramel, honey-roasted peanuts, lashings of baking spice, molasses, fig, hazelnut, pecan praline"
+      , finish = Some
+          "Lengthy, loaded with cinnamon, chocolate and robust spice; nuanced flavour fades into lingering warmth"
+      }
+    ]
   }
 }

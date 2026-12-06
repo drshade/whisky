@@ -1,95 +1,95 @@
 { id = "three-ships-10"
 , value =
-  { abv = "43"
-  , age = Some 10
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Sweet oak, spicy nuttiness and warm peat; long and lightly silky"
-      , nose = Some
-          "White pepper, digestive biscuits, gentle caramel, vanilla, honey, citrus, pear, mango, pineapple"
-      , palate = Some
-          "Rich vanilla and toffee with tropical fruit, spice and lingering smokiness in the background"
-      , source = "Official (James Sedgwick) + Wild About Whisky"
-      , summary = Some
-          "Award-winning SA single malt, 10yr American oak, 46.3% — sweet vanilla and tropical fruit with subtle smoky backbone"
-      }
-    ]
-  , id = "three-ships-10"
+  { id = "three-ships-10"
   , name = "Three Ships 10"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "James Sedgwick"
+    { name = "James Sedgwick"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.SouthAfrica
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleMalt
+  , abv = "43"
+  , age = Some 10
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.Sa
+    { priority = < PrHigh | PrMedium | PrLow >.PrMedium
     , price = { amount = 500, currency = < Eur | Zar >.Zar }
-    , priority = < PrHigh | PrLow | PrMedium >.PrMedium
+    , market = < NlEu | Sa >.Sa
+    , claudePick = True
     , tryFirst = False
     , why =
         "The Three Ships single malt actually sold in SA (NGF). If I want a local Three Ships in JHB, this is the one — the 12yo is export-only."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (James Sedgwick) + Wild About Whisky"
+      , summary = Some
+          "Award-winning SA single malt, 10yr American oak, 46.3% — sweet vanilla and tropical fruit with subtle smoky backbone"
+      , nose = Some
+          "White pepper, digestive biscuits, gentle caramel, vanilla, honey, citrus, pear, mango, pineapple"
+      , palate = Some
+          "Rich vanilla and toffee with tropical fruit, spice and lingering smokiness in the background"
+      , finish = Some
+          "Sweet oak, spicy nuttiness and warm peat; long and lightly silky"
+      }
+    ]
   }
 }

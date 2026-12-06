@@ -1,95 +1,95 @@
 { id = "glendronach-15"
 , value =
-  { abv = "46"
+  { id = "glendronach-15"
+  , name = "GlenDronach 15 Revival"
+  , producer =
+    { name = "GlenDronach"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
+    , origin =
+        < Islay
+        | Speyside
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
+        | Tennessee
+        | Indiana
+        | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
+        >.Highland
+    }
+  , style =
+      < SingleMalt
+      | SingleGrain
+      | BlendedMalt
+      | BlendedGrain
+      | Blend
+      | Bourbon
+      | Rye
+      | Wheated
+      | SinglePotStill
+      >.SingleMalt
+  , abv = "46"
   , age = Some 15
   , casks = [ "sherry" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
+  , tasting =
+      None
+        { rating : Natural
+        , confidence : < Low | Normal >
+        , summary : Text
+        , journal : Optional Text
+        }
+  , wishlist = Some
+    { priority = < PrHigh | PrMedium | PrLow >.PrHigh
+    , price = { amount = 90, currency = < Eur | Zar >.Eur }
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
+    , tryFirst = False
+    , why = "Deep dried-fruit sherry; sweetness + complexity bullseye."
+    }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
   , externalNotes =
-    [ { finish = Some
-          "Long and enveloping; dark manuka honey, herbal bitters, dark chocolate; baking spices and dark fruit"
+    [ { source =
+          "Official (GlenDronach) + The Whiskey Wash (9/10) + Best in Show SFWSC 2020"
+      , summary = Some
+          "PX and oloroso sherry casks — one of the most acclaimed sherried Highland malts; rich, layered, authentic sherry without being cloying"
       , nose = Some
           "Maraschino cherry, ripe bramble, dark chocolate mint, orange bitters, walnut liqueur; cassis, dark woods, cinnamon, clove, dried fruit, treacle toffee"
       , palate = Some
           "Honey-glazed apricot, ripe fig, black cherry, muscovado; persimmon gingerbread, marzipan, dark fruit, orange oil, figs, prunes, cocoa, ginger"
-      , source =
-          "Official (GlenDronach) + The Whiskey Wash (9/10) + Best in Show SFWSC 2020"
-      , summary = Some
-          "PX and oloroso sherry casks — one of the most acclaimed sherried Highland malts; rich, layered, authentic sherry without being cloying"
+      , finish = Some
+          "Long and enveloping; dark manuka honey, herbal bitters, dark chocolate; baking spices and dark fruit"
       }
     ]
-  , id = "glendronach-15"
-  , name = "GlenDronach 15 Revival"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
-  , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "GlenDronach"
-    , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
-        | Speyside
-        | Taiwan
-        | Tennessee
-        | USA
-        >.Highland
-    }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
-  , style =
-      < Blend
-      | BlendedGrain
-      | BlendedMalt
-      | Bourbon
-      | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
-      | Wheated
-      >.SingleMalt
-  , tasting =
-      None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
-        , summary : Text
-        }
-  , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
-    , price = { amount = 90, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrHigh
-    , tryFirst = False
-    , why = "Deep dried-fruit sherry; sweetness + complexity bullseye."
-    }
   }
 }

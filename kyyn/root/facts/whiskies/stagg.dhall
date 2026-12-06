@@ -1,95 +1,95 @@
 { id = "stagg"
 , value =
-  { abv = "65"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Boundless and long-lingering; hints of cherries, cloves and smokiness"
-      , nose = Some
-          "Rich chocolate, brown sugar, dark sweetness with hints of oak"
-      , palate = Some
-          "Rich sweet chocolate and brown sugar in balance with bold rye spice"
-      , source = "Official (Buffalo Trace)"
-      , summary = Some
-          "Uncut, unfiltered barrel-proof bourbon (formerly Stagg Jr) — bold and unapologetic; rich chocolate and brown sugar balanced with rye spice"
-      }
-    ]
-  , id = "stagg"
+  { id = "stagg"
   , name = "Stagg"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Buffalo Trace"
+    { name = "Buffalo Trace"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Kentucky
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.Bourbon
+  , abv = "65"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
+    { priority = < PrHigh | PrMedium | PrLow >.PrLow
     , price = { amount = 80, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrLow
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
     , tryFirst = False
     , why =
         "Barrel-proof intensity & complexity (ex-'Stagg Jr', NOT George T. Stagg). Allocated/pricey even in EU — a grab-on-sight, not a planned buy."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Buffalo Trace)"
+      , summary = Some
+          "Uncut, unfiltered barrel-proof bourbon (formerly Stagg Jr) — bold and unapologetic; rich chocolate and brown sugar balanced with rye spice"
+      , nose = Some
+          "Rich chocolate, brown sugar, dark sweetness with hints of oak"
+      , palate = Some
+          "Rich sweet chocolate and brown sugar in balance with bold rye spice"
+      , finish = Some
+          "Boundless and long-lingering; hints of cherries, cloves and smokiness"
+      }
+    ]
   }
 }

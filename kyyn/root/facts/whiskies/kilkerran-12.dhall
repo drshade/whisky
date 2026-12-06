@@ -1,93 +1,93 @@
 { id = "kilkerran-12"
 , value =
-  { abv = "46"
+  { id = "kilkerran-12"
+  , name = "Kilkerran 12"
+  , producer =
+    { name = "Glengyle"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
+    , origin =
+        < Islay
+        | Speyside
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
+        | Tennessee
+        | Indiana
+        | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
+        >.Campbeltown
+    }
+  , style =
+      < SingleMalt
+      | SingleGrain
+      | BlendedMalt
+      | BlendedGrain
+      | Blend
+      | Bourbon
+      | Rye
+      | Wheated
+      | SinglePotStill
+      >.SingleMalt
+  , abv = "46"
   , age = Some 12
   , casks = [] : List Text
+  , ownership = Some
+    { status = < Sealed | Open | Finished >.Open
+    , paid = Some "€57.99"
+    , boughtWhere = Some "acedrinks.nl"
+    , boughtWhen = Some "2026-08-08"
+    }
+  , tasting = Some
+    { rating = 88
+    , confidence = < Low | Normal >.Normal
+    , summary =
+        "sweet nose with a metallic undertone — bright, floral and rosy, caramel flecks, tart apple and pear; funk (rotten bin, pleasantly) sits in the vapour right at the approach; palate sweet upfront then dry at the back, Sauvignon Blanc minerality again, less oily than the Springbank; smooth numbing finish that doesn't linger. Tied with Springbank 10 for different reasons — this one is sweeter and the more drinkable of the two"
+    , journal = Some "journal/2026-08-11-kilkerran-12.md"
+    }
+  , wishlist =
+      None
+        { priority : < PrHigh | PrMedium | PrLow >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , market : < NlEu | Sa >
+        , claudePick : Bool
+        , tryFirst : Bool
+        , why : Text
+        }
+  , recommendation = Some
+    { tier = < Entry | Benchmark | Splurge >.Benchmark
+    , theme =
+        < RyeWhiskey
+        | IrishPotStill
+        | CampbeltownMalts
+        | JapaneseWhisky
+        | BrightSpeyside
+        | OtherWorld
+        | WheatedBourbon
+        | ClassicIslay
+        >.CampbeltownMalts
+    , findability = < Green | Amber | Red >.Amber
+    , note = "Superb balance of fruit, oil and light smoke."
+    }
   , externalNotes =
-    [ { finish = Some
-          "Campfire embers carrying peat smoke; pecan pie and butterscotch"
+    [ { source = "Official (Kilkerran) + Whisky Advocate (93 pts)"
+      , summary = Some
+          "Lightly peated Campbeltown malt, 70% bourbon 30% sherry casks — characteristic oiliness with citrus, gentle peat and sweet-spicy complexity"
       , nose = Some
           "Turkish delight, pear drops, marzipan; subtle peat smoke like toasted marshmallows by a campfire"
       , palate = Some
           "Lemon cheesecake, Campbeltown oiliness, peat smoke, leather-bound books, peppery spice; sticky toffee pudding develops"
-      , source = "Official (Kilkerran) + Whisky Advocate (93 pts)"
-      , summary = Some
-          "Lightly peated Campbeltown malt, 70% bourbon 30% sherry casks — characteristic oiliness with citrus, gentle peat and sweet-spicy complexity"
+      , finish = Some
+          "Campfire embers carrying peat smoke; pecan pie and butterscotch"
       }
     ]
-  , id = "kilkerran-12"
-  , name = "Kilkerran 12"
-  , ownership = Some
-    { boughtWhen = Some "2026-08-08"
-    , boughtWhere = Some "acedrinks.nl"
-    , paid = Some "€57.99"
-    , status = < Finished | Open | Sealed >.Open
-    }
-  , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Glengyle"
-    , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
-        | Speyside
-        | Taiwan
-        | Tennessee
-        | USA
-        >.Campbeltown
-    }
-  , recommendation = Some
-    { findability = < Amber | Green | Red >.Amber
-    , note = "Superb balance of fruit, oil and light smoke."
-    , theme =
-        < BrightSpeyside
-        | CampbeltownMalts
-        | ClassicIslay
-        | IrishPotStill
-        | JapaneseWhisky
-        | OtherWorld
-        | RyeWhiskey
-        | WheatedBourbon
-        >.CampbeltownMalts
-    , tier = < Benchmark | Entry | Splurge >.Benchmark
-    }
-  , style =
-      < Blend
-      | BlendedGrain
-      | BlendedMalt
-      | Bourbon
-      | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
-      | Wheated
-      >.SingleMalt
-  , tasting = Some
-    { confidence = < Low | Normal >.Normal
-    , journal = Some "journal/2026-08-11-kilkerran-12.md"
-    , rating = 88
-    , summary =
-        "sweet nose with a metallic undertone — bright, floral and rosy, caramel flecks, tart apple and pear; funk (rotten bin, pleasantly) sits in the vapour right at the approach; palate sweet upfront then dry at the back, Sauvignon Blanc minerality again, less oily than the Springbank; smooth numbing finish that doesn't linger. Tied with Springbank 10 for different reasons — this one is sweeter and the more drinkable of the two"
-    }
-  , wishlist =
-      None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
-        , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
-        , tryFirst : Bool
-        , why : Text
-        }
   }
 }

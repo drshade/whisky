@@ -1,94 +1,94 @@
 { id = "jameson-black-barrel"
 , value =
-  { abv = "40"
+  { id = "jameson-black-barrel"
+  , name = "Jameson Black Barrel"
+  , producer =
+    { name = "Midleton"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
+    , origin =
+        < Islay
+        | Speyside
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
+        | Tennessee
+        | Indiana
+        | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
+        >.Ireland
+    }
+  , style =
+      < SingleMalt
+      | SingleGrain
+      | BlendedMalt
+      | BlendedGrain
+      | Blend
+      | Bourbon
+      | Rye
+      | Wheated
+      | SinglePotStill
+      >.Blend
+  , abv = "40"
   , age = None Natural
   , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
+  , tasting =
+      None
+        { rating : Natural
+        , confidence : < Low | Normal >
+        , summary : Text
+        , journal : Optional Text
+        }
+  , wishlist =
+      None
+        { priority : < PrHigh | PrMedium | PrLow >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , market : < NlEu | Sa >
+        , claudePick : Bool
+        , tryFirst : Bool
+        , why : Text
+        }
+  , recommendation = Some
+    { tier = < Entry | Benchmark | Splurge >.Entry
+    , theme =
+        < RyeWhiskey
+        | IrishPotStill
+        | CampbeltownMalts
+        | JapaneseWhisky
+        | BrightSpeyside
+        | OtherWorld
+        | WheatedBourbon
+        | ClassicIslay
+        >.IrishPotStill
+    , findability = < Green | Amber | Red >.Green
+    , note = "Easy, rich entry into the Irish idea."
+    }
   , externalNotes =
-    [ { finish = Some
-          "Richness of toasted wood and vanilla; warming spice; medium-short length"
+    [ { source = "Official (Jameson)"
+      , summary = Some
+          "Triple-distilled blended whiskey finished in double-charred first-fill bourbon barrels — sweeter and richer than standard Jameson, butter-toffee and vanilla-forward"
       , nose = Some
           "Intensified butterscotch, fudge, creamy toffee, apricot, nectarine, peach, vanilla, hints of clove and honey"
       , palate = Some
           "Nutty, smooth sweetness of spice and vanilla; honey, caramel, cask char, woody spice, nutmeg, cocoa"
-      , source = "Official (Jameson)"
-      , summary = Some
-          "Triple-distilled blended whiskey finished in double-charred first-fill bourbon barrels — sweeter and richer than standard Jameson, butter-toffee and vanilla-forward"
+      , finish = Some
+          "Richness of toasted wood and vanilla; warming spice; medium-short length"
       }
     ]
-  , id = "jameson-black-barrel"
-  , name = "Jameson Black Barrel"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
-  , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Midleton"
-    , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
-        | Speyside
-        | Taiwan
-        | Tennessee
-        | USA
-        >.Ireland
-    }
-  , recommendation = Some
-    { findability = < Amber | Green | Red >.Green
-    , note = "Easy, rich entry into the Irish idea."
-    , theme =
-        < BrightSpeyside
-        | CampbeltownMalts
-        | ClassicIslay
-        | IrishPotStill
-        | JapaneseWhisky
-        | OtherWorld
-        | RyeWhiskey
-        | WheatedBourbon
-        >.IrishPotStill
-    , tier = < Benchmark | Entry | Splurge >.Entry
-    }
-  , style =
-      < Blend
-      | BlendedGrain
-      | BlendedMalt
-      | Bourbon
-      | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
-      | Wheated
-      >.Blend
-  , tasting =
-      None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
-        , summary : Text
-        }
-  , wishlist =
-      None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
-        , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
-        , tryFirst : Bool
-        , why : Text
-        }
   }
 }

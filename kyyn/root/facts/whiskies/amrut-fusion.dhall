@@ -1,94 +1,94 @@
 { id = "amrut-fusion"
 , value =
-  { abv = "50"
-  , age = None Natural
-  , casks = [ "part-peated" ]
-  , externalNotes =
-    [ { finish = Some
-          "Long and balanced; spice and fruit linger, faint mintiness, oak drying; smoke is the last thing to leave"
-      , nose = Some
-          "Peaches, mango, apricot, cinnamon, clove, Earl Grey tea, delicate floral smoke, toasted coconut, caramel, vanilla custard"
-      , palate = Some
-          "Blood orange, mango, black pepper, cinnamon, dark fruits, honey, mocha, dark chocolate; peat integrated as campfire rather than medicinal"
-      , source = "Whisky Advocate + Jim Murray (97 pts, 3rd best 2010)"
-      , summary = Some
-          "~75% unpeated Indian barley + ~25% peated Scottish malt; World Whisky of the Year 2011 — tropical climate drives rich, fast-maturing complexity"
-      }
-    ]
-  , id = "amrut-fusion"
+  { id = "amrut-fusion"
   , name = "Amrut Fusion"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Amrut"
+    { name = "Amrut"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.India
     }
-  , recommendation = Some
-    { findability = < Amber | Green | Red >.Amber
-    , note = "Part-peated, rich and intense — a cult favourite."
-    , theme =
-        < BrightSpeyside
-        | CampbeltownMalts
-        | ClassicIslay
-        | IrishPotStill
-        | JapaneseWhisky
-        | OtherWorld
-        | RyeWhiskey
-        | WheatedBourbon
-        >.OtherWorld
-    , tier = < Benchmark | Entry | Splurge >.Benchmark
-    }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleMalt
+  , abv = "50"
+  , age = None Natural
+  , casks = [ "part-peated" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
+    { priority = < PrHigh | PrMedium | PrLow >.PrHigh
     , price = { amount = 42, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrHigh
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
     , tryFirst = False
     , why =
         "Opens world whisky — part-peated, rich and complex. Cult favourite."
     }
+  , recommendation = Some
+    { tier = < Entry | Benchmark | Splurge >.Benchmark
+    , theme =
+        < RyeWhiskey
+        | IrishPotStill
+        | CampbeltownMalts
+        | JapaneseWhisky
+        | BrightSpeyside
+        | OtherWorld
+        | WheatedBourbon
+        | ClassicIslay
+        >.OtherWorld
+    , findability = < Green | Amber | Red >.Amber
+    , note = "Part-peated, rich and intense — a cult favourite."
+    }
+  , externalNotes =
+    [ { source = "Whisky Advocate + Jim Murray (97 pts, 3rd best 2010)"
+      , summary = Some
+          "~75% unpeated Indian barley + ~25% peated Scottish malt; World Whisky of the Year 2011 — tropical climate drives rich, fast-maturing complexity"
+      , nose = Some
+          "Peaches, mango, apricot, cinnamon, clove, Earl Grey tea, delicate floral smoke, toasted coconut, caramel, vanilla custard"
+      , palate = Some
+          "Blood orange, mango, black pepper, cinnamon, dark fruits, honey, mocha, dark chocolate; peat integrated as campfire rather than medicinal"
+      , finish = Some
+          "Long and balanced; spice and fruit linger, faint mintiness, oak drying; smoke is the last thing to leave"
+      }
+    ]
   }
 }

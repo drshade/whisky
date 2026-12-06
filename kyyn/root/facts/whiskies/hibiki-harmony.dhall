@@ -1,95 +1,95 @@
 { id = "hibiki-harmony"
 , value =
-  { abv = "43"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Subtle, tender, long — with a hint of Mizunara (Japanese oak)"
-      , nose = Some
-          "Rose, lychee, hint of rosemary, mature woodiness, sandalwood"
-      , palate = Some
-          "Honey-like sweetness, candied orange peel, white chocolate"
-      , source = "Official (House of Suntory)"
-      , summary = Some
-          "Yamazaki, Hakushu and Chita grain blend — elegant, floral, sweetly layered with distinctive Mizunara oak spice on the finish"
-      }
-    ]
-  , id = "hibiki-harmony"
+  { id = "hibiki-harmony"
   , name = "Hibiki Harmony"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Suntory"
+    { name = "Suntory"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Japan
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.Blend
+  , abv = "43"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
+    { priority = < PrHigh | PrMedium | PrLow >.PrMedium
     , price = { amount = 80, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrMedium
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
     , tryFirst = True
     , why =
         "Attainable Japanese blend. (Hakushu 12 is the malt benchmark but usually > budget.) Taste before chasing."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (House of Suntory)"
+      , summary = Some
+          "Yamazaki, Hakushu and Chita grain blend — elegant, floral, sweetly layered with distinctive Mizunara oak spice on the finish"
+      , nose = Some
+          "Rose, lychee, hint of rosemary, mature woodiness, sandalwood"
+      , palate = Some
+          "Honey-like sweetness, candied orange peel, white chocolate"
+      , finish = Some
+          "Subtle, tender, long — with a hint of Mizunara (Japanese oak)"
+      }
+    ]
   }
 }

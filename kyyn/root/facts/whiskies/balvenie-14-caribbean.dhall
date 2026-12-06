@@ -1,95 +1,95 @@
 { id = "balvenie-14-caribbean"
 , value =
-  { abv = "43"
+  { id = "balvenie-14-caribbean"
+  , name = "Balvenie 14 Caribbean Cask"
+  , producer =
+    { name = "Balvenie"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
+    , origin =
+        < Islay
+        | Speyside
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
+        | Tennessee
+        | Indiana
+        | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
+        >.Speyside
+    }
+  , style =
+      < SingleMalt
+      | SingleGrain
+      | BlendedMalt
+      | BlendedGrain
+      | Blend
+      | Bourbon
+      | Rye
+      | Wheated
+      | SinglePotStill
+      >.SingleMalt
+  , abv = "43"
   , age = Some 14
   , casks = [ "rum finish" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
+  , tasting =
+      None
+        { rating : Natural
+        , confidence : < Low | Normal >
+        , summary : Text
+        , journal : Optional Text
+        }
+  , wishlist =
+      None
+        { priority : < PrHigh | PrMedium | PrLow >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , market : < NlEu | Sa >
+        , claudePick : Bool
+        , tryFirst : Bool
+        , why : Text
+        }
+  , recommendation = Some
+    { tier = < Entry | Benchmark | Splurge >.Splurge
+    , theme =
+        < RyeWhiskey
+        | IrishPotStill
+        | CampbeltownMalts
+        | JapaneseWhisky
+        | BrightSpeyside
+        | OtherWorld
+        | WheatedBourbon
+        | ClassicIslay
+        >.BrightSpeyside
+    , findability = < Green | Amber | Red >.Green
+    , note = "Honeyed malt with a rum-cask twist."
+    }
   , externalNotes =
-    [ { finish = Some
-          "Long and warm; brown sugar, cinnamon spice, raisins, vanilla; dry spice note at the close"
+    [ { source =
+          "Official (Balvenie) + International Spirits Challenge Gold 2014"
+      , summary = Some
+          "14yr traditional oak then finished in Caribbean rum casks — amplifies vanilla and tropical sweetness over honeyed Speyside base without overwhelming it"
       , nose = Some
           "Rich creamy toffee, candied lemon, ripe banana, salted caramel, fresh pineapple, stewed orchard fruit, vanilla, coconut, light oak"
       , palate = Some
           "Sweet vanilla, brown sugar, English toffee, mango, caramel, ginger, mild spice; creamy mouthfeel with rum-cask character clear but not shouty"
-      , source =
-          "Official (Balvenie) + International Spirits Challenge Gold 2014"
-      , summary = Some
-          "14yr traditional oak then finished in Caribbean rum casks — amplifies vanilla and tropical sweetness over honeyed Speyside base without overwhelming it"
+      , finish = Some
+          "Long and warm; brown sugar, cinnamon spice, raisins, vanilla; dry spice note at the close"
       }
     ]
-  , id = "balvenie-14-caribbean"
-  , name = "Balvenie 14 Caribbean Cask"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
-  , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Balvenie"
-    , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
-        | Speyside
-        | Taiwan
-        | Tennessee
-        | USA
-        >.Speyside
-    }
-  , recommendation = Some
-    { findability = < Amber | Green | Red >.Green
-    , note = "Honeyed malt with a rum-cask twist."
-    , theme =
-        < BrightSpeyside
-        | CampbeltownMalts
-        | ClassicIslay
-        | IrishPotStill
-        | JapaneseWhisky
-        | OtherWorld
-        | RyeWhiskey
-        | WheatedBourbon
-        >.BrightSpeyside
-    , tier = < Benchmark | Entry | Splurge >.Splurge
-    }
-  , style =
-      < Blend
-      | BlendedGrain
-      | BlendedMalt
-      | Bourbon
-      | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
-      | Wheated
-      >.SingleMalt
-  , tasting =
-      None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
-        , summary : Text
-        }
-  , wishlist =
-      None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
-        , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
-        , tryFirst : Bool
-        , why : Text
-        }
   }
 }

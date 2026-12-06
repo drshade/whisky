@@ -1,95 +1,95 @@
 { id = "wild-turkey-rare-breed"
 , value =
-  { abv = "58.4"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Long lingering spice; caramel, leather, tobacco, orange zest, toffee, burnt brown sugar; considered the highlight of the pour"
-      , nose = Some
-          "Spring flowers, black pepper, almonds, honey, dates; caramel, toffee, orange zest, dark chocolate"
-      , palate = Some
-          "Warm smoky grain and spice with intense vanilla; rye spice, maple sugar, caramel, leather, clementine, tobacco"
-      , source = "Official (Wild Turkey) + Breaking Bourbon"
-      , summary = Some
-          "Small-batch blend of 6, 8 and 12yr barrels at barrel proof, no filtration — rich caramel, spice, oak and citrus; the finish is considered the highlight"
-      }
-    ]
-  , id = "wild-turkey-rare-breed"
+  { id = "wild-turkey-rare-breed"
   , name = "Wild Turkey Rare Breed"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Wild Turkey"
+    { name = "Wild Turkey"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Kentucky
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.Bourbon
+  , abv = "58.4"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
+    { priority = < PrHigh | PrMedium | PrLow >.PrHigh
     , price = { amount = 50, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrHigh
+    , market = < NlEu | Sa >.NlEu
+    , claudePick = True
     , tryFirst = False
     , why =
         "The easy, available complex-bourbon buy in NL/EU — barrel-strength, rich, great value. Best first answer to my 'complex bourbon' gap."
     }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Wild Turkey) + Breaking Bourbon"
+      , summary = Some
+          "Small-batch blend of 6, 8 and 12yr barrels at barrel proof, no filtration — rich caramel, spice, oak and citrus; the finish is considered the highlight"
+      , nose = Some
+          "Spring flowers, black pepper, almonds, honey, dates; caramel, toffee, orange zest, dark chocolate"
+      , palate = Some
+          "Warm smoky grain and spice with intense vanilla; rye spice, maple sugar, caramel, leather, clementine, tobacco"
+      , finish = Some
+          "Long lingering spice; caramel, leather, tobacco, orange zest, toffee, burnt brown sugar; considered the highlight of the pour"
+      }
+    ]
   }
 }

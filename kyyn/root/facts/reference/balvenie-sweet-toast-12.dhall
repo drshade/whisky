@@ -1,93 +1,93 @@
 { id = "balvenie-sweet-toast-12"
 , value =
-  { abv = "43"
-  , age = Some 12
-  , casks = [ "ex-bourbon", "toasted virgin American oak finish" ]
-  , externalNotes =
-    [ { finish = Some "Rich, with vanilla spice"
-      , nose = Some "Light and malty with distinct vanilla and gingerbread"
-      , palate = Some
-          "Chocolate orange, coconut, citrus zest, brittle toffee, toasted oak"
-      , source = "Official (Balvenie) + Flaviar"
-      , summary = Some
-          "Stories range — Kelsey McKechnie's sweeter, fruit-forward inversion of the DoubleWood idea: ex-bourbon then finished in slow-toasted virgin Kentucky oak (Kelvin Cooperage)"
-      }
-    ]
-  , id = "balvenie-sweet-toast-12"
+  { id = "balvenie-sweet-toast-12"
   , name = "Balvenie 12 Sweet Toast of American Oak"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Balvenie"
+    { name = "Balvenie"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Speyside
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleMalt
+  , abv = "43"
+  , age = Some 12
+  , casks = [ "ex-bourbon", "toasted virgin American oak finish" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist =
       None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
+        { priority : < PrHigh | PrMedium | PrLow >
         , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
+        , market : < NlEu | Sa >
+        , claudePick : Bool
         , tryFirst : Bool
         , why : Text
         }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Balvenie) + Flaviar"
+      , summary = Some
+          "Stories range — Kelsey McKechnie's sweeter, fruit-forward inversion of the DoubleWood idea: ex-bourbon then finished in slow-toasted virgin Kentucky oak (Kelvin Cooperage)"
+      , nose = Some "Light and malty with distinct vanilla and gingerbread"
+      , palate = Some
+          "Chocolate orange, coconut, citrus zest, brittle toffee, toasted oak"
+      , finish = Some "Rich, with vanilla spice"
+      }
+    ]
   }
 }

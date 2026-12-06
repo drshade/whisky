@@ -1,94 +1,94 @@
 { id = "compass-box-spice-tree"
 , value =
-  { abv = "46"
-  , age = None Natural
-  , casks = [] : List Text
-  , externalNotes =
-    [ { finish = Some
-          "Long and sustained with gentle warmth and continued clove (Whiskey Wash)"
-      , nose = Some "Clove, ginger, cinnamon, nutmeg and vanilla"
-      , palate = Some
-          "Full, round and sweet; baking spice and vanilla complementing fruity, malty Clynelish character"
-      , source = "Official (Compass Box)"
-      , summary = Some
-          "Clynelish-dominant recipe with French oak heads for spice and American oak bodies; rich, approachable, spice-driven"
-      }
-    ]
-  , id = "compass-box-spice-tree"
+  { id = "compass-box-spice-tree"
   , name = "Spice Tree"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Blender
-    , name = "Compass Box"
+    { name = "Compass Box"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Blender
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.ScotlandBlend
     }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.BlendedMalt
+  , abv = "46"
+  , age = None Natural
+  , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting = Some
-    { confidence = < Low | Normal >.Low
-    , journal = Some "journal/2026-05-29-compass-box-spice-tree.md"
-    , rating = 85
+    { rating = 85
+    , confidence = < Low | Normal >.Low
     , summary =
         "light, fruity, nice but simple; less spicy than the name suggests"
+    , journal = Some "journal/2026-05-29-compass-box-spice-tree.md"
     }
   , wishlist =
       None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
+        { priority : < PrHigh | PrMedium | PrLow >
         , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
+        , market : < NlEu | Sa >
+        , claudePick : Bool
         , tryFirst : Bool
         , why : Text
         }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
+  , externalNotes =
+    [ { source = "Official (Compass Box)"
+      , summary = Some
+          "Clynelish-dominant recipe with French oak heads for spice and American oak bodies; rich, approachable, spice-driven"
+      , nose = Some "Clove, ginger, cinnamon, nutmeg and vanilla"
+      , palate = Some
+          "Full, round and sweet; baking spice and vanilla complementing fruity, malty Clynelish character"
+      , finish = Some
+          "Long and sustained with gentle warmth and continued clove (Whiskey Wash)"
+      }
+    ]
   }
 }

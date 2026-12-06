@@ -1,33 +1,35 @@
 { id = "_template"
-, value = { body = ''
-      ---
-      date: YYYY-MM-DD
-      bottle: Distillery Expression (e.g. Lagavulin 16)
-      distillery:
-      region:
-      type:           # single malt / blend / bourbon / rye / ...
-      abv:
-      age:
-      glass:          # e.g. Glencairn
-      with:           # neat / drop of water / ice
-      rating:         # 0–100, see preferences.md
-      ---
+, value.body
+  =
+    ''
+    ---
+    date: YYYY-MM-DD
+    bottle: Distillery Expression (e.g. Lagavulin 16)
+    distillery:
+    region:
+    type:           # single malt / blend / bourbon / rye / ...
+    abv:
+    age:
+    glass:          # e.g. Glencairn
+    with:           # neat / drop of water / ice
+    rating:         # 0–100, see preferences.md
+    ---
 
-      # {{Bottle}} — {{Date}}
+    # {{Bottle}} — {{Date}}
 
-      ## Nose
-      -
+    ## Nose
+    -
 
-      ## Palate
-      -
+    ## Palate
+    -
 
-      ## Finish
-      -
+    ## Finish
+    -
 
-      ## Overall
-      _(verdict, would I buy again, mood/occasion it suits)_
+    ## Overall
+    _(verdict, would I buy again, mood/occasion it suits)_
 
-      ## Tags
-      `peat` `sherry` `...`
-      '' }
+    ## Tags
+    `peat` `sherry` `...`
+    ''
 }

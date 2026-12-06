@@ -1,3 +1,1 @@
-[ "goals"
-, "preferences"
-]
+[ "goals", "preferences" ]

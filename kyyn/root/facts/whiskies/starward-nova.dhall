@@ -1,93 +1,93 @@
 { id = "starward-nova"
 , value =
-  { abv = "41"
-  , age = None Natural
-  , casks = [ "red wine" ]
-  , externalNotes =
-    [ { finish = Some
-          "Bright red fruit gradually joined by a touch of oak; soft and long"
-      , nose = Some "Bold red berries, dark chocolate, orchard fruit"
-      , palate = Some
-          "Rich chocolate raspberry pudding with vanilla, caramel and spice"
-      , source = "Official (Starward)"
-      , summary = Some
-          "Fully matured (not finished) in Australian red wine barrels, 41% — pronounced fruit and chocolate character at an approachable ABV; multi-award winner"
-      }
-    ]
-  , id = "starward-nova"
+  { id = "starward-nova"
   , name = "Starward Nova"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
   , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Starward"
+    { name = "Starward"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
     , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
+        < Islay
         | Speyside
-        | Taiwan
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
         | Tennessee
+        | Indiana
         | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
         >.Australia
     }
-  , recommendation = Some
-    { findability = < Amber | Green | Red >.Amber
-    , note = "Red-wine-cask matured; juicy, approachable."
-    , theme =
-        < BrightSpeyside
-        | CampbeltownMalts
-        | ClassicIslay
-        | IrishPotStill
-        | JapaneseWhisky
-        | OtherWorld
-        | RyeWhiskey
-        | WheatedBourbon
-        >.OtherWorld
-    , tier = < Benchmark | Entry | Splurge >.Entry
-    }
   , style =
-      < Blend
-      | BlendedGrain
+      < SingleMalt
+      | SingleGrain
       | BlendedMalt
+      | BlendedGrain
+      | Blend
       | Bourbon
       | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
       | Wheated
+      | SinglePotStill
       >.SingleMalt
+  , abv = "41"
+  , age = None Natural
+  , casks = [ "red wine" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
   , tasting =
       None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
+        { rating : Natural
+        , confidence : < Low | Normal >
         , summary : Text
+        , journal : Optional Text
         }
   , wishlist =
       None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
+        { priority : < PrHigh | PrMedium | PrLow >
         , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
+        , market : < NlEu | Sa >
+        , claudePick : Bool
         , tryFirst : Bool
         , why : Text
         }
+  , recommendation = Some
+    { tier = < Entry | Benchmark | Splurge >.Entry
+    , theme =
+        < RyeWhiskey
+        | IrishPotStill
+        | CampbeltownMalts
+        | JapaneseWhisky
+        | BrightSpeyside
+        | OtherWorld
+        | WheatedBourbon
+        | ClassicIslay
+        >.OtherWorld
+    , findability = < Green | Amber | Red >.Amber
+    , note = "Red-wine-cask matured; juicy, approachable."
+    }
+  , externalNotes =
+    [ { source = "Official (Starward)"
+      , summary = Some
+          "Fully matured (not finished) in Australian red wine barrels, 41% — pronounced fruit and chocolate character at an approachable ABV; multi-award winner"
+      , nose = Some "Bold red berries, dark chocolate, orchard fruit"
+      , palate = Some
+          "Rich chocolate raspberry pudding with vanilla, caramel and spice"
+      , finish = Some
+          "Bright red fruit gradually joined by a touch of oak; soft and long"
+      }
+    ]
   }
 }

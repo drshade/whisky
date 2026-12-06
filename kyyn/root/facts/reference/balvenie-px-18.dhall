@@ -1,94 +1,94 @@
 { id = "balvenie-px-18"
 , value =
-  { abv = "48.7"
+  { id = "balvenie-px-18"
+  , name = "Balvenie 18 Pedro Ximénez Cask"
+  , producer =
+    { name = "Balvenie"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Distillery
+    , origin =
+        < Islay
+        | Speyside
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
+        | Tennessee
+        | Indiana
+        | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
+        >.Speyside
+    }
+  , style =
+      < SingleMalt
+      | SingleGrain
+      | BlendedMalt
+      | BlendedGrain
+      | Blend
+      | Bourbon
+      | Rye
+      | Wheated
+      | SinglePotStill
+      >.SingleMalt
+  , abv = "48.7"
   , age = Some 18
   , casks = [ "american oak", "PX sherry finish" ]
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
+  , tasting =
+      None
+        { rating : Natural
+        , confidence : < Low | Normal >
+        , summary : Text
+        , journal : Optional Text
+        }
+  , wishlist =
+      None
+        { priority : < PrHigh | PrMedium | PrLow >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , market : < NlEu | Sa >
+        , claudePick : Bool
+        , tryFirst : Bool
+        , why : Text
+        }
+  , recommendation =
+      None
+        { tier : < Entry | Benchmark | Splurge >
+        , theme :
+            < RyeWhiskey
+            | IrishPotStill
+            | CampbeltownMalts
+            | JapaneseWhisky
+            | BrightSpeyside
+            | OtherWorld
+            | WheatedBourbon
+            | ClassicIslay
+            >
+        , findability : < Green | Amber | Red >
+        , note : Text
+        }
   , externalNotes =
-    [ { finish = Some "Long-lasting and complex"
+    [ { source = "Official (Balvenie)"
+      , summary = Some
+          "Travel-retail exclusive — 18yr finished in Pedro Ximénez sherry casks; the dark-fruit, high-proof end of the cask-finish range"
       , nose = Some
           "Raisins and bursting currants intertwined with oak and subtle clove, concealing smooth sweet lavender"
       , palate = Some
           "Tart grape skin, mandarin and fig flowing with vibrant oak; delicate oil and honeyed sweetness coating the mouth"
-      , source = "Official (Balvenie)"
-      , summary = Some
-          "Travel-retail exclusive — 18yr finished in Pedro Ximénez sherry casks; the dark-fruit, high-proof end of the cask-finish range"
+      , finish = Some "Long-lasting and complex"
       }
     ]
-  , id = "balvenie-px-18"
-  , name = "Balvenie 18 Pedro Ximénez Cask"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
-  , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Distillery
-    , name = "Balvenie"
-    , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
-        | Speyside
-        | Taiwan
-        | Tennessee
-        | USA
-        >.Speyside
-    }
-  , recommendation =
-      None
-        { findability : < Amber | Green | Red >
-        , note : Text
-        , theme :
-            < BrightSpeyside
-            | CampbeltownMalts
-            | ClassicIslay
-            | IrishPotStill
-            | JapaneseWhisky
-            | OtherWorld
-            | RyeWhiskey
-            | WheatedBourbon
-            >
-        , tier : < Benchmark | Entry | Splurge >
-        }
-  , style =
-      < Blend
-      | BlendedGrain
-      | BlendedMalt
-      | Bourbon
-      | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
-      | Wheated
-      >.SingleMalt
-  , tasting =
-      None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
-        , summary : Text
-        }
-  , wishlist =
-      None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
-        , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
-        , tryFirst : Bool
-        , why : Text
-        }
   }
 }

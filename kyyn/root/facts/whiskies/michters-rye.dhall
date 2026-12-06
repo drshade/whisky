@@ -1,94 +1,94 @@
 { id = "michters-rye"
 , value =
-  { abv = "42.4"
+  { id = "michters-rye"
+  , name = "Michter's US*1 Single Barrel Rye"
+  , producer =
+    { name = "Michter's"
+    , kind = < Distillery | Blender | Bottler | GrainDistillery >.Bottler
+    , origin =
+        < Islay
+        | Speyside
+        | Highland
+        | Lowland
+        | Campbeltown
+        | Islands
+        | Kentucky
+        | Tennessee
+        | Indiana
+        | USA
+        | Ireland
+        | Japan
+        | India
+        | Taiwan
+        | Australia
+        | SouthAfrica
+        | Canada
+        | ScotlandBlend
+        >.Kentucky
+    }
+  , style =
+      < SingleMalt
+      | SingleGrain
+      | BlendedMalt
+      | BlendedGrain
+      | Blend
+      | Bourbon
+      | Rye
+      | Wheated
+      | SinglePotStill
+      >.Rye
+  , abv = "42.4"
   , age = None Natural
   , casks = [] : List Text
+  , ownership =
+      None
+        { status : < Sealed | Open | Finished >
+        , paid : Optional Text
+        , boughtWhere : Optional Text
+        , boughtWhen : Optional Text
+        }
+  , tasting =
+      None
+        { rating : Natural
+        , confidence : < Low | Normal >
+        , summary : Text
+        , journal : Optional Text
+        }
+  , wishlist =
+      None
+        { priority : < PrHigh | PrMedium | PrLow >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , market : < NlEu | Sa >
+        , claudePick : Bool
+        , tryFirst : Bool
+        , why : Text
+        }
+  , recommendation = Some
+    { tier = < Entry | Benchmark | Splurge >.Entry
+    , theme =
+        < RyeWhiskey
+        | IrishPotStill
+        | CampbeltownMalts
+        | JapaneseWhisky
+        | BrightSpeyside
+        | OtherWorld
+        | WheatedBourbon
+        | ClassicIslay
+        >.RyeWhiskey
+    , findability = < Green | Amber | Red >.Green
+    , note = "Refined, rounded, very approachable."
+    }
   , externalNotes =
-    [ { finish = Some
-          "New leather, caramel, cinnamon, peppercorn, apple; begins dry then gingerbread, oak and leather take over; soft pepper lingers"
+    [ { source = "Official (Michter's) + Master of Malt"
+      , summary = Some
+          "Single barrel Kentucky straight rye, 42.4% — approachable, lower-proof; leans sweeter and fruitier than the style's reputation; the go-to introductory rye at the price"
       , nose = Some
           "Spice and peppery notes, citrus, butterscotch, oak; Werther's Original, dry wood, spicy rye, blackcurrant, pear, cherry, vanilla, cedar"
       , palate = Some
           "Dried orange peel, stem ginger, brown sugar, cherry, hickory, buttered corn; caramel, green apple, baking spice; creamy with citrus and rye spice"
-      , source = "Official (Michter's) + Master of Malt"
-      , summary = Some
-          "Single barrel Kentucky straight rye, 42.4% — approachable, lower-proof; leans sweeter and fruitier than the style's reputation; the go-to introductory rye at the price"
+      , finish = Some
+          "New leather, caramel, cinnamon, peppercorn, apple; begins dry then gingerbread, oak and leather take over; soft pepper lingers"
       }
     ]
-  , id = "michters-rye"
-  , name = "Michter's US*1 Single Barrel Rye"
-  , ownership =
-      None
-        { boughtWhen : Optional Text
-        , boughtWhere : Optional Text
-        , paid : Optional Text
-        , status : < Finished | Open | Sealed >
-        }
-  , producer =
-    { kind = < Blender | Bottler | Distillery | GrainDistillery >.Bottler
-    , name = "Michter's"
-    , origin =
-        < Australia
-        | Campbeltown
-        | Canada
-        | Highland
-        | India
-        | Indiana
-        | Ireland
-        | Islands
-        | Islay
-        | Japan
-        | Kentucky
-        | Lowland
-        | ScotlandBlend
-        | SouthAfrica
-        | Speyside
-        | Taiwan
-        | Tennessee
-        | USA
-        >.Kentucky
-    }
-  , recommendation = Some
-    { findability = < Amber | Green | Red >.Green
-    , note = "Refined, rounded, very approachable."
-    , theme =
-        < BrightSpeyside
-        | CampbeltownMalts
-        | ClassicIslay
-        | IrishPotStill
-        | JapaneseWhisky
-        | OtherWorld
-        | RyeWhiskey
-        | WheatedBourbon
-        >.RyeWhiskey
-    , tier = < Benchmark | Entry | Splurge >.Entry
-    }
-  , style =
-      < Blend
-      | BlendedGrain
-      | BlendedMalt
-      | Bourbon
-      | Rye
-      | SingleGrain
-      | SingleMalt
-      | SinglePotStill
-      | Wheated
-      >.Rye
-  , tasting =
-      None
-        { confidence : < Low | Normal >
-        , journal : Optional Text
-        , rating : Natural
-        , summary : Text
-        }
-  , wishlist =
-      None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
-        , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
-        , tryFirst : Bool
-        , why : Text
-        }
   }
 }
