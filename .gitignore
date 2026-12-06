@@ -6,3 +6,6 @@ dist/
 *.dyn_hi
 *.dyn_o
 .DS_Store
+
+# Local Kyyn state
+kyyn/.kyyn/

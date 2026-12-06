@@ -28,3 +28,13 @@ new:
 	@test ! -e "$(or $(to),whiskies)/$(id).dhall" || { echo "$(or $(to),whiskies)/$(id).dhall already exists"; exit 1; }
 	@printf 'let W = ../schema/Whisky.dhall\n\nlet P = ../schema/Producers.dhall\n\nin  W.Whisky::{\n      id = "%s",\n      name = "CHANGEME",\n      producer = P.%s,\n      style = W.Style.SingleMalt,\n      abv = 40.0\n    }\n' '$(id)' '$(producer)' > "$(or $(to),whiskies)/$(id).dhall"
 	@echo "created $(or $(to),whiskies)/$(id).dhall — fill in name/style/abv, then make build"
+
+# Render the Kyyn-backed catalogue without changing the existing build.
+.PHONY: kyyn-build kyyn-verify
+KYYN ?= kyyn-v2
+
+kyyn-build:
+	python3 scripts/render-kyyn.py --kyyn "$(KYYN)"
+
+kyyn-verify:
+	python3 scripts/render-kyyn.py --kyyn "$(KYYN)" --check

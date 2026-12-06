@@ -1,0 +1,64 @@
+{
+  "nodes": {
+    "agentic": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795518408,
+        "narHash": "sha256-WVadftD+06EpDTJhTX/BilDXnVuMPyIAG9pqdEZUCEU=",
+        "owner": "drshade",
+        "repo": "haskell-agentic",
+        "rev": "5fdffba6fb64e9f23a95bbde50962760f3c5bb7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drshade",
+        "repo": "haskell-agentic",
+        "rev": "5fdffba6fb64e9f23a95bbde50962760f3c5bb7e",
+        "type": "github"
+      }
+    },
+    "kyyn": {
+      "inputs": {
+        "agentic": "agentic",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1796583911,
+        "narHash": "sha256-F2xtliV/3qwW2cUKoJHOE7gIDTp84tMKu2brlRdq6C4=",
+        "owner": "drshade",
+        "repo": "kyyn-v2",
+        "rev": "a2ca3e83a6515d3f76a231fe220543e3c7778292",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drshade",
+        "repo": "kyyn-v2",
+        "rev": "a2ca3e83a6515d3f76a231fe220543e3c7778292",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1793726008,
+        "narHash": "sha256-jQp1wKvbwWdLBASTXkSi/VYmDJ5AbBi1WvcMt9HWJC8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1d060086d60cb76a40cf37109f979d88a5bd6396",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "kyyn": "kyyn"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
