@@ -37,7 +37,7 @@ jobs:
           make verify
       - name: Commit generated Markdown
         run: |
-          git add -- README.md docs/collection.md docs/recommendations.md docs/wishlist.md journal/ notes/
+          git add -- README.md docs/collection.md docs/recommendations.md docs/wishlist.md notes/
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

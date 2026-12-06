@@ -39,16 +39,28 @@ def main():
     mirrors = {}
     for item in docs["markdownFiles"]:
         path, body = item["path"], item["body"]
-        if not re.fullmatch(r"(journal|notes)/[a-zA-Z0-9_-]+\.md", path) or path in mirrors:
+        if not re.fullmatch(r"notes/[a-zA-Z0-9_-]+\.md", path) or path in mirrors:
             raise SystemExit(f"Invalid or duplicate document path: {path}")
         if not isinstance(body, str) or (REPO / path).resolve() != REPO / path:
             raise SystemExit(f"Invalid Markdown mirror: {path}")
         mirrors[path] = body
+    journal_targets = {}
     for path in docs["journalPaths"]:
-        if not path.startswith("journal/") or path not in mirrors:
-            raise SystemExit(f"Unknown tasting journal: {path}")
-    existing = {p.relative_to(REPO).as_posix() for folder in ("journal", "notes")
-                for p in (REPO / folder).glob("*.md")}
+        if not re.fullmatch(r"journal/[a-zA-Z0-9_-]+\.md", path):
+            raise SystemExit(f"Invalid tasting journal reference: {path}")
+        key = Path(path).stem
+        names = [key] if key == key.lower() and key != "index" else []
+        names.append("~" + key.encode().hex())
+        for name in names:
+            target = f"kyyn/root/facts/journals/{name}.dhall"
+            if (REPO / target).is_file():
+                journal_targets[path] = target
+                break
+        else:
+            raise SystemExit(f"Unknown tasting journal fact: {path}")
+    if (REPO / "journal").exists():
+        raise SystemExit("Remove the old generated journal directory before building.")
+    existing = {p.relative_to(REPO).as_posix() for p in (REPO / "notes").glob("*.md")}
     if stale := existing - mirrors.keys():
         raise SystemExit(f"Markdown files without accepted facts: {sorted(stale)}")
     for warning in docs["warnings"]:
@@ -56,6 +68,12 @@ def main():
     outputs = {path: docs[key] for key, path in PAGES.items()}
     if not all(isinstance(value, str) for value in outputs.values()):
         raise SystemExit("Kyyn query did not return Markdown for every page")
+    for path, current in outputs.items():
+        outputs[path] = re.sub(
+            r"(?<=\()((?:\.\./)?)(journal/[a-zA-Z0-9_-]+\.md)(?=\))",
+            lambda m: m[1] + journal_targets[m[2]],
+            current,
+        )
     outputs.update(mirrors)
     if args.check:
         failed = False

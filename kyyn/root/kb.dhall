@@ -1,6 +1,7 @@
 { model = None { provider : < OpenAI | Anthropic >, model : Text, credential : Text }
 , views = [ { name = "collection", description = "Browse currently owned whiskies", path = "views/collection/index.html" }
-          , { name = "wishlist", description = "Browse buy targets and whiskies to try first", path = "views/wishlist/index.html" } ]
+          , { name = "wishlist", description = "Browse buy targets and whiskies to try first", path = "views/wishlist/index.html" }
+          , { name = "journal", description = "Browse and search tasting journal entries", path = "views/journal/index.html" } ]
 , schemaType = "Schema.Root"
 , schemaMetadata = "Schema.metadata"
 , validator = "Validate.validate"
@@ -22,6 +23,12 @@
     , implementation = "Wishlist.wishlist"
     , inputType = "Wishlist.Args", inputMetadata = "Schema.emptyMetadata"
     , resultType = "Wishlist.Rows", resultMetadata = "Schema.emptyMetadata"
+    }
+  , { name = "journal"
+    , description = "Tasting journal entries and their original Markdown"
+    , implementation = "Journal.journal"
+    , inputType = "Journal.Args", inputMetadata = "Schema.emptyMetadata"
+    , resultType = "Journal.Entries", resultMetadata = "Schema.emptyMetadata"
     }
   ]
 , tools = [] : List { name : Text, description : Text, implementation : Text, inputType : Text, resultType : Text }

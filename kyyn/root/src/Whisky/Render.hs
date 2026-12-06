@@ -106,7 +106,7 @@ renderReadme ws =
     , ""
     , "[`docs/collection.md`](docs/collection.md) · [`docs/wishlist.md`](docs/wishlist.md) · "
         <> "[`docs/recommendations.md`](docs/recommendations.md) · [`notes/preferences.md`](notes/preferences.md) · "
-        <> "[`notes/goals.md`](notes/goals.md) · [`journal/`](journal/)"
+        <> "[`notes/goals.md`](notes/goals.md) · [Kyyn journal facts](kyyn/root/facts/journals/)"
     , ""
     , "_Data lives in `kyyn/root/facts/whiskies/`; run `make kyyn-build` to regenerate._"
     ]

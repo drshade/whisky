@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
+body { margin: 0; }
+main { max-width: 62rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 3rem); }
+label { display: block; font-weight: 600; }
+input { font: inherit; margin-top: .3rem; padding: .5rem; box-sizing: border-box; width: min(100%, 28rem); }
+details { border-block-start: 1px solid GrayText; padding: .8rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: .9rem 0; }
+.entry-link { font-size: .9rem; }

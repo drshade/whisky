@@ -35,14 +35,13 @@ catalogue :: Args -> Query Root Documents
 catalogue () = do
   bottles <- map (\(Fact _ bottle) -> bottle) <$> readCollection Bindings.whiskies
   refs <- map (\(Fact _ bottle) -> bottle) <$> readCollection Bindings.reference
-  journals <- readCollection Bindings.journals
   notes <- readCollection Bindings.notes
   pure Documents
     { readme = Render.renderReadme bottles
     , collection = Render.renderCollection bottles
     , wishlist = Render.renderWishlist bottles
     , recommendations = Render.renderRecommendations bottles
-    , markdownFiles = mirrors "journal" journals <> mirrors "notes" notes
+    , markdownFiles = mirrors "notes" notes
     , journalPaths = [path | bottle <- bottles, Just tasting <- [bottle.tasting], Just path <- [tasting.journal]]
     , warnings = Render.validate (bottles <> refs)
     }

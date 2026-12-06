@@ -6,8 +6,9 @@ The accepted Kyyn root is the source of truth:
   wishlist and recommendation facets.
 - `root/facts/reference/`: facts-only reference bottles.
 - `root/facts/journals/` and `root/facts/notes/`: Markdown bodies as typed
-  facts. The Markdown files at the old `journal/` and `notes/` paths are
-  generated mirrors, so existing links still work.
+  facts. The journal has no Markdown mirror folder. Tasting links in the
+  GitHub catalogue point to the source journal facts. `notes/` remains a
+  generated mirror.
 - `root/src/`: the schema, validator, queries and catalogue rendering.
 - `root/views/`: the collection and wishlist browser views.
 
@@ -55,3 +56,11 @@ root. In Kyyn, open `/kb/views/wishlist/` or execute
 `kyyn-v2 --kb kyyn --json root query execute wishlist`. Both views link to
 each other. After export, `python3 scripts/test-pages.py` checks both rendered
 pages with Python Playwright and Chrome or Chromium under the GitHub Pages project prefix.
+
+## Browse the tasting journal in Kyyn
+
+Run `kyyn-v2 --kb kyyn web serve` and open
+`/kb/views/journal/` on the printed local server address. The journal view
+lists tasting entries newest first and searches titles and original Markdown.
+Link to a particular entry with `?entry=<entry-id>`. This view and its data
+are not part of the public GitHub Pages export.
