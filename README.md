@@ -8,31 +8,31 @@
 - **Owned:** 20 bottles — 20 open, 0 sealed
 - **By style:** 9 Single malt · 1 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
 - **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 3 Highland · 2 Campbeltown · 1 Japan · 2 Canada · 1 Ireland · 1 USA
-- **Tasted & rated:** 18 / 20
+- **Tasted & rated:** 19 / 20
 
 ## Ranked collection
 
 | # | Bottle | Region | Rating | In a word |
 |---|---|---|---|---|
-| 1 | [Hedonism](journal/2026-05-29-compass-box-hedonism.md) | Scotland (blend) | 91 | sweet, deep, aniseed, warm toffee, Christmas spices — perfectly balanced; grain whisky character comes through in the anise/fennel notes; complex in a way grain whisky has no right to be |
-| 2 | [Kilchoman Sanaig CS](journal/2026-05-29-kilchoman-sanaig-cs.md) | Islay | 90 | intense, spicy sipper |
+| 1 | [Kilchoman Sanaig CS](journal/2026-05-29-kilchoman-sanaig-cs.md) | Islay | 90 | intense, spicy sipper |
+| 1 | Nikka From The Barrel | Japan | 90 | One of my favourites. |
 | 3 | [Bain's Cape Mountain 15yr Founders Collection](journal/2026-06-08-bains-15-founders.md) | South Africa | 89 | initially fiery, peppery and tart, earth/charcoal, faint smoke, green apple, sunscreen/lotion (oak lactones); water opens liquorice and banana; finish drops heat quickly leaving a bright, mild tingle — more complex and structured than the standard, less casually drinkable but far more interesting |
+| 4 | [Hedonism](journal/2026-05-29-compass-box-hedonism.md) | Scotland (blend) | 88 | sweet, deep, aniseed, warm toffee, Christmas spices — perfectly balanced; grain whisky character comes through in the anise/fennel notes; complex in a way grain whisky has no right to be |
 | 4 | [Kilkerran 12](journal/2026-08-11-kilkerran-12.md) | Campbeltown | 88 | sweet nose with a metallic undertone — bright, floral and rosy, caramel flecks, tart apple and pear; funk (rotten bin, pleasantly) sits in the vapour right at the approach; palate sweet upfront then dry at the back, Sauvignon Blanc minerality again, less oily than the Springbank; smooth numbing finish that doesn't linger. Tied with Springbank 10 for different reasons — this one is sweeter and the more drinkable of the two |
 | 4 | [Springbank 10](journal/2026-08-11-springbank-10.md) | Campbeltown | 88 | thick and full-bodied; not sweet — umami and soy sauce, dark caramel, pear, overripe banana, a Sauvignon Blanc minerality; long tongue-coating finish with a mild anaesthetic burn. Not an all-day drinker but genuinely special — the one to pour when you want something interesting. Tied with Kilkerran 12 for different reasons: this is the more complex of the two, but the less drinkable |
-| 6 | Crimson Casks | Scotland (blend) | 86 | pepper, liquorice, chilli, salt, tiny hint of smoke; very dry red wine palate, very little sweetness; oily thick finish with toffee — moreish; surprisingly enjoyable despite leaning dry rather than sweet |
-| 7 | [Ardbeg Uigeadail](journal/2026-06-08-ardbeg-uigeadail.md) | Islay | 85 | peated medicinal bite on the nose with banana leaves and fresh-cut sweetness; palate is toffee, candy, liquorice, roasted sweet potato — smoke steps back and sherry leads; finish short but clean, steps aside happily |
-| 8 | [Blanton's Gold](journal/2026-05-29-blantons-gold-edition.md) | Kentucky | 84 | strong but harsh |
-| 8 | [Blanton's Original](journal/2026-05-29-blantons-original.md) | Kentucky | 84 | the bourbon that transcends |
-| 8 | [Woodford Double Oaked](journal/2026-05-29-woodford-double-oaked.md) | Kentucky | 84 | good-value daily |
-| 11 | [Three Ships 6 Chenin](journal/2026-08-11-three-ships-6-chenin.md) | South Africa | 83* | sweet and rich — nectarine and apricot on the nose with liquorice and blackberry; palate is blackberry and black wine gums with an underlying savoury note, marmite-adjacent; reads sherried but there is no sherry in it, so the richness is Chenin cask + American oak. No smoke and no funk at all — clean and fruit-driven. Really good, just short of the top tier on complexity |
-| 12 | [Buffalo Trace](journal/2026-05-29-buffalo-trace.md) | Kentucky | 82 | mixer / boulevardiers |
-| 13 | [Oban 14](journal/2026-05-29-oban-14.md) | Highland | 80 | characterful, coastal |
-| 13 | [Baby Jane](journal/2026-05-29-widow-jane-baby-jane.md) | USA | 80* | premium, underwhelming |
-| 15 | [Dalwhinnie 15](journal/2026-05-29-dalwhinnie-15.md) | Highland | 72 | gentle, dull |
-| 16 | Wayne Gretzky No. 99 Maple Cask | Canada | 70 | same cheap fiery base as the Red Cask but with a definite maple syrup note; alcohol overwhelms, sweetness never really lands; saved slightly by the maple character |
-| 17 | [Glenmorangie Duthac](journal/2026-05-29-glenmorangie-duthac.md) | Highland | 68 | bland, bitter edge |
-| 18 | Wayne Gretzky No. 99 Red Cask | Canada | 65 | cheap and fiery, no real flavour notes — young, unmatured base overwhelms any character; possibly better as a mixer |
-| — | Nikka From The Barrel | Japan | _sealed_ | not yet tasted |
+| 7 | Crimson Casks | Scotland (blend) | 86 | pepper, liquorice, chilli, salt, tiny hint of smoke; very dry red wine palate, very little sweetness; oily thick finish with toffee — moreish; surprisingly enjoyable despite leaning dry rather than sweet |
+| 8 | [Ardbeg Uigeadail](journal/2026-06-08-ardbeg-uigeadail.md) | Islay | 85 | peated medicinal bite on the nose with banana leaves and fresh-cut sweetness; palate is toffee, candy, liquorice, roasted sweet potato — smoke steps back and sherry leads; finish short but clean, steps aside happily |
+| 9 | [Blanton's Gold](journal/2026-05-29-blantons-gold-edition.md) | Kentucky | 84 | strong but harsh |
+| 9 | [Blanton's Original](journal/2026-05-29-blantons-original.md) | Kentucky | 84 | the bourbon that transcends |
+| 9 | [Woodford Double Oaked](journal/2026-05-29-woodford-double-oaked.md) | Kentucky | 84 | good-value daily |
+| 12 | [Three Ships 6 Chenin](journal/2026-08-11-three-ships-6-chenin.md) | South Africa | 83* | sweet and rich — nectarine and apricot on the nose with liquorice and blackberry; palate is blackberry and black wine gums with an underlying savoury note, marmite-adjacent; reads sherried but there is no sherry in it, so the richness is Chenin cask + American oak. No smoke and no funk at all — clean and fruit-driven. Really good, just short of the top tier on complexity |
+| 13 | [Buffalo Trace](journal/2026-05-29-buffalo-trace.md) | Kentucky | 82 | mixer / boulevardiers |
+| 14 | [Oban 14](journal/2026-05-29-oban-14.md) | Highland | 80 | characterful, coastal |
+| 14 | [Baby Jane](journal/2026-05-29-widow-jane-baby-jane.md) | USA | 80* | premium, underwhelming |
+| 16 | [Dalwhinnie 15](journal/2026-05-29-dalwhinnie-15.md) | Highland | 72 | gentle, dull |
+| 17 | Wayne Gretzky No. 99 Maple Cask | Canada | 70 | same cheap fiery base as the Red Cask but with a definite maple syrup note; alcohol overwhelms, sweetness never really lands; saved slightly by the maple character |
+| 18 | [Glenmorangie Duthac](journal/2026-05-29-glenmorangie-duthac.md) | Highland | 68 | bland, bitter edge |
+| 19 | Wayne Gretzky No. 99 Red Cask | Canada | 65 | cheap and fiery, no real flavour notes — young, unmatured base overwhelms any character; possibly better as a mixer |
 | — | West Cork Maritime Release 10 Sherry Cask | Ireland | _sealed_ | not yet tasted |
 
 ## Tasting log — everything tasted
@@ -42,9 +42,10 @@ not owned · `*` = low-confidence rating.
 
 | Bottle | Rating | My notes | Reference notes |
 |---|---|---|---|
-| Hedonism | 91 | sweet, deep, aniseed, warm toffee, Christmas spices — perfectly balanced; grain whisky character comes through in the anise/fennel notes; complex in a way grain whisky has no right to be | **Whisky Advocate (90 pts, 2024):** Showcases the purity and richness possible in mature Scottish grain whisky — sweet, silky, vanilla-forward with a spiced finish |
 | Kilchoman Sanaig CS | 90 | intense, spicy sipper | **Official (Kilchoman):** Oloroso sherry recipe at full cask strength — intense peat smoke, rich fruit, and sherry sweetness; rewards patience and water |
+| Nikka From The Barrel | 90 | One of my favourites. | **Whisky Advocate (94 pts, Whisky of the Year 2018) + Words of Whisky (2024):** 100+ malt and grain components bottled with minimal dilution — WA Whisky of the Year 2018; ridiculous value; intense, oily and layered |
 | Bain's Cape Mountain 15yr Founders Collection | 89 | initially fiery, peppery and tart, earth/charcoal, faint smoke, green apple, sunscreen/lotion (oak lactones); water opens liquorice and banana; finish drops heat quickly leaving a bright, mild tingle — more complex and structured than the standard, less casually drinkable but far more interesting | **Official (Bain's Founders Collection) + The Whiskyphiles:** Limited release of 3,600 bottles; duty-free exclusive at Cape Town/OR Tambo airports and James Sedgwick Distillery; 52.5% single grain, 15 years in American oak; World Whiskies Awards 2024 Best South African Grain |
+| Hedonism | 88 | sweet, deep, aniseed, warm toffee, Christmas spices — perfectly balanced; grain whisky character comes through in the anise/fennel notes; complex in a way grain whisky has no right to be | **Whisky Advocate (90 pts, 2024):** Showcases the purity and richness possible in mature Scottish grain whisky — sweet, silky, vanilla-forward with a spiced finish |
 | Kilkerran 12 | 88 | sweet nose with a metallic undertone — bright, floral and rosy, caramel flecks, tart apple and pear; funk (rotten bin, pleasantly) sits in the vapour right at the approach; palate sweet upfront then dry at the back, Sauvignon Blanc minerality again, less oily than the Springbank; smooth numbing finish that doesn't linger. Tied with Springbank 10 for different reasons — this one is sweeter and the more drinkable of the two | **Official (Kilkerran) + Whisky Advocate (93 pts):** Lightly peated Campbeltown malt, 70% bourbon 30% sherry casks — characteristic oiliness with citrus, gentle peat and sweet-spicy complexity |
 | Springbank 10 | 88 | thick and full-bodied; not sweet — umami and soy sauce, dark caramel, pear, overripe banana, a Sauvignon Blanc minerality; long tongue-coating finish with a mild anaesthetic burn. Not an all-day drinker but genuinely special — the one to pour when you want something interesting. Tied with Kilkerran 12 for different reasons: this is the more complex of the two, but the less drinkable | **Official (Springbank):** Bourbon and sherry casks, 46% — complex yet balanced; lightly peated with maritime character and both sweet and savoury notes |
 | The Peat Monster `(s)` | 87 | smooth, balanced peated blend; smoke up front masking layers beneath; classic Islay funk (pleasant rotty-foot); all-day sessionable | **Whisky Advocate (95 pts, #9 of 2020):** Bigger peat more elegantly — aromatic sweet smoke balanced with complex layered peat; NAS blended malt, not chill-filtered |

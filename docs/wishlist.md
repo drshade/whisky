@@ -25,6 +25,7 @@
 | 💡 Rittenhouse Rye BiB | Kentucky | Rye | medium | ~€45 | Opens rye — spicy, drier counterpoint to my bourbons. Cheap style test. |
 | 💡 Three Ships 10 | South Africa | Single malt | medium | ~R500 | The Three Ships single malt actually sold in SA (NGF). If I want a local Three Ships in JHB, this is the one — the 12yo is export-only. |
 | Three Ships 12 | South Africa | Single malt | medium | ~€50 | UK/EU export-only release — not on NL or SA shelves. Order from EU specialists that ship to NL; stock is intermittent, set an alert. |
+| Nikka Coffey Grain | Japan | Single grain | low | ~€55 | Tom’s just-for-fun pick. |
 | 💡 Stagg | Kentucky | Bourbon | low | ~€80 | Barrel-proof intensity & complexity (ex-'Stagg Jr', NOT George T. Stagg). Allocated/pricey even in EU — a grab-on-sight, not a planned buy. |
 
 ## Try first (taste before buying)
