@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import urlencode
 
 REPO = Path(__file__).resolve().parents[1]
 PAGES = {
@@ -54,7 +55,9 @@ def main():
         for name in names:
             target = f"kyyn/root/facts/journals/{name}.dhall"
             if (REPO / target).is_file():
-                journal_targets[path] = target
+                journal_targets[path] = (
+                    "https://drshade.github.io/whisky/journal/?" + urlencode({"entry": key})
+                )
                 break
         else:
             raise SystemExit(f"Unknown tasting journal fact: {path}")
@@ -71,7 +74,7 @@ def main():
     for path, current in outputs.items():
         outputs[path] = re.sub(
             r"(?<=\()((?:\.\./)?)(journal/[a-zA-Z0-9_-]+\.md)(?=\))",
-            lambda m: m[1] + journal_targets[m[2]],
+            lambda m: journal_targets[m[2]],
             current,
         )
     outputs.update(mirrors)

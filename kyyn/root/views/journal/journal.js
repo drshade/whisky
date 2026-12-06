@@ -29,7 +29,14 @@ function render() {
 }
 
 async function start() {
-  rows = await window.kyyn.query("journal", {});
+  const snapshot = document.querySelector('meta[name="journal-json"]');
+  if (snapshot) {
+    const response = await fetch(snapshot.content, {cache: "no-cache"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    rows = await response.json();
+  } else {
+    rows = await window.kyyn.query("journal", {});
+  }
   render();
   if (selected) document.getElementById("entry-" + selected)?.scrollIntoView();
   search.addEventListener("input", render);

@@ -41,9 +41,9 @@ jobs:
         run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
       - name: Verify the catalogue and Markdown mirrors
         run: make kyyn-verify
-      - name: Export the committed collection and wishlist
+      - name: Export the committed collection, wishlist and journal
         run: make kyyn-collection-pages
-      - name: Test both exported pages under the project URL prefix
+      - name: Test exported pages under the project URL prefix
         run: |
           python3 -m venv "$RUNNER_TEMP/pages-test"
           "$RUNNER_TEMP/pages-test/bin/pip" install playwright==1.56.0

@@ -7,7 +7,7 @@ The accepted Kyyn root is the source of truth:
 - `root/facts/reference/`: facts-only reference bottles.
 - `root/facts/journals/` and `root/facts/notes/`: Markdown bodies as typed
   facts. The journal has no Markdown mirror folder. Tasting links in the
-  GitHub catalogue point to the source journal facts. `notes/` remains a
+  GitHub catalogue point to the matching entries in the public journal. `notes/` remains a
   generated mirror.
 - `root/src/`: the schema, validator, queries and catalogue rendering.
 - `root/views/`: the collection and wishlist browser views.
@@ -25,8 +25,7 @@ root and checks every generated file. Neither command needs a separate GHC or
 Cabal installation. Kyyn reads accepted changes from Git; use an evolution
 to propose, check and accept data changes (see `kyyn-v2 guide`).
 
-Do not edit generated Markdown directly. Journals and notes stay out of the
-GitHub Pages artifact. To remind you to tidy the wishlist, Kyyn warns when an
+Do not edit generated Markdown directly. The journal view is public on Pages; the notes and journal template stay out of the artifact. To remind you to tidy the wishlist, Kyyn warns when an
 open or sealed bottle is also wishlisted; finished bottles can be wishlisted again.
 
 ## Browse the collection
@@ -54,7 +53,7 @@ Rebuild the artifact after accepting catalogue changes.
 The same export includes the wishlist at `/wishlist/` relative to the site
 root. In Kyyn, open `/kb/views/wishlist/` or execute
 `kyyn-v2 --kb kyyn --json root query execute wishlist`. Both views link to
-each other. After export, `python3 scripts/test-pages.py` checks both rendered
+each other. After export, `python3 scripts/test-pages.py` checks the rendered
 pages with Python Playwright and Chrome or Chromium under the GitHub Pages project prefix.
 
 ## Browse the tasting journal in Kyyn
@@ -62,5 +61,4 @@ pages with Python Playwright and Chrome or Chromium under the GitHub Pages proje
 Run `kyyn-v2 --kb kyyn web serve` and open
 `/kb/views/journal/` on the printed local server address. The journal view
 lists tasting entries newest first and searches titles and original Markdown.
-Link to a particular entry with `?entry=<entry-id>`. This view and its data
-are not part of the public GitHub Pages export.
+Link to a particular entry with `?entry=<entry-id>`. The same view is exported to [the public Whisky Journal](https://drshade.github.io/whisky/journal/).

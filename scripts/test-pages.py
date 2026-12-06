@@ -41,6 +41,22 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.get_by_role("link", name=next_link).click()
             expect(page).to_have_url(root)
+            page.get_by_role("link", name="Journal").click()
+            expect(page).to_have_url(urljoin(root, "journal/"))
+            journal = json.loads((site / "journal/journal.json").read_text())
+            assert journal and not {"README", "_template"} & {row["id"] for row in journal}
+            expect(page.get_by_role("status")).to_have_text(f"{len(journal)} of {len(journal)} entries")
+            expect(page.locator("details")).to_have_count(len(journal))
+            entry = journal[0]
+            page.get_by_label("Search journal entries").fill(entry["id"])
+            match = page.locator("details").filter(has=page.locator(f'a[href="?entry={entry["id"]}"]'))
+            expect(match).to_have_count(1)
+            match.locator("summary").click()
+            match.get_by_role("link", name="Link to this entry").click()
+            expect(page.locator("details[open]")).to_have_attribute("id", "entry-" + entry["id"])
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.get_by_role("link", name="Collection").click()
+            expect(page).to_have_url(root)
             browser.close()
             server.shutdown()
 
