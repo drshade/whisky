@@ -17,6 +17,14 @@ in  W.Whisky::{
             finish = Some "Short to medium and relatively thin; corn sweetness and vanilla carry through; caramel, faint oak, whisper of spice"
           }
         ],
+      wishlist = Some W.Wishlist::{
+        priority = W.Priority.Low,
+        price = { amount = 55, currency = W.Currency.Eur },
+        market = W.Market.NlEu,
+        tryFirst = False,
+        claudePick = False,
+        why = "Tom’s just-for-fun pick."
+      },
       recommendation = Some W.Recommendation::{
         tier = W.Tier.Entry,
         theme = W.Theme.JapaneseWhisky,

@@ -81,14 +81,13 @@
         , rating : Natural
         , summary : Text
         }
-  , wishlist =
-      None
-        { claudePick : Bool
-        , market : < NlEu | Sa >
-        , price : { amount : Natural, currency : < Eur | Zar > }
-        , priority : < PrHigh | PrLow | PrMedium >
-        , tryFirst : Bool
-        , why : Text
-        }
+  , wishlist = Some
+    { claudePick = False
+    , market = < NlEu | Sa >.NlEu
+    , price = { amount = 55, currency = < Eur | Zar >.Eur }
+    , priority = < PrHigh | PrLow | PrMedium >.PrLow
+    , tryFirst = False
+    , why = "Tom’s just-for-fun pick."
+    }
   }
 }

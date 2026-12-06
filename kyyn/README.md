@@ -54,3 +54,9 @@ committed view into `dist/collection/`. Preview with
 To host on GitHub Pages, use only the contents of `dist/collection/` as the
 Pages artifact. All asset and snapshot URLs are relative to its index.
 Rebuild the artifact after accepting catalogue changes.
+
+The same export includes the wishlist at `/wishlist/` relative to the site
+root. In Kyyn, open `/kb/views/wishlist/` or execute
+`kyyn-v2 --kb kyyn --json root query execute wishlist`. Both views link to
+each other. After export, `python3 scripts/test-pages.py` checks both rendered
+pages with Python Playwright and Chrome or Chromium under the GitHub Pages project prefix.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whisky wishlist</title>
+  <link rel="stylesheet" href="../collection/collection.css">
+  <script src="/kb/kyyn.js" defer></script>
+  <script src="./wishlist.js" defer></script>
+</head>
+<body><main>
+  <nav aria-label="Catalogue"><a href="../collection/">Collection</a> <a aria-current="page" href="../wishlist/">Wishlist</a></nav>
+  <h1>Whisky wishlist</h1>
+  <div class="controls">
+    <label>Search bottles<input id="search" type="search" placeholder="Name, region or style"></label>
+    <label>Category<select id="category"><option value="">All categories</option><option>Buy targets</option><option>Try first</option></select></label>
+    <label>Priority<select id="priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+  </div>
+  <p id="summary" role="status">Loading wishlist…</p>
+  <noscript>Enable JavaScript to browse the wishlist.</noscript>
+  <ul id="bottles"></ul>
+</main></body></html>

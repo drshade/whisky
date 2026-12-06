@@ -6,6 +6,7 @@ on:
     paths:
       - 'kyyn/root/**'
       - 'scripts/export-collection.py'
+      - 'scripts/test-pages.py'
       - 'Makefile'
       - '.github/workflows/collection-pages.yml'
   workflow_dispatch:
@@ -34,8 +35,13 @@ jobs:
             extra-trusted-public-keys = kyyn.cachix.org-1:MJy1+uDpHuKF14fpHa11wm5CU07WLL0VQ1lrJV1SIBk=
       - name: Install cached Kyyn host
         run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
-      - name: Export the committed collection
+      - name: Export the committed collection and wishlist
         run: make kyyn-collection-pages
+      - name: Test both exported pages under the project URL prefix
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pages-test"
+          "$RUNNER_TEMP/pages-test/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/pages-test/bin/python" scripts/test-pages.py
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist/collection

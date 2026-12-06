@@ -13,3 +13,6 @@ li { padding: 1.25rem; background: #fffdf8; border-top: 3px solid #91562e; overf
 h2 { margin: 0; font-size: 1.55rem; }
 li p { margin: .65rem 0; }
 li p:last-child { color: #564338; font-weight: 600; }
+nav { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+nav a { color: #654121; padding-block: .4rem; text-underline-offset: .25em; }
+nav a[aria-current] { font-weight: 700; }

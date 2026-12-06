@@ -1,0 +1,49 @@
+"""Smoke-test the real exported query results under a GitHub Pages project prefix."""
+from collections import Counter
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+import tempfile
+from threading import Thread
+from urllib.parse import urljoin
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def main():
+    site = Path("dist/collection").resolve()
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
+        (Path(tmp) / "whisky").symlink_to(site, target_is_directory=True)
+        handler = partial(SimpleHTTPRequestHandler, directory=tmp)
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            root = f"http://127.0.0.1:{server.server_port}/whisky/"
+            browser = playwright.chromium.launch(
+                executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
+            page = browser.new_page(viewport={"width": 375, "height": 810})
+            page.goto(root)
+            for view, path, next_link in [("collection", "", "Wishlist"),
+                                          ("wishlist", "wishlist/", "Collection")]:
+                rows = json.loads((site / path / (view + ".json")).read_text())
+                expect(page).to_have_url(urljoin(root, path))
+                summary = f"{len(rows)} of {len(rows)} bottles" if rows else "No matching bottles."
+                expect(page.get_by_role("status")).to_have_text(summary)
+                names = page.get_by_role("heading", level=2).all_text_contents()
+                assert Counter(names) == Counter(row["bottle"] for row in rows), view
+                if view == "wishlist":
+                    page.get_by_label("Category").select_option("Try first")
+                    page.get_by_label("Priority").select_option("Low")
+                    expected = [r["bottle"] for r in rows if r["tryFirst"] and r["priority"]["tag"] == "PrLow"]
+                    expect(page.get_by_role("heading", level=2)).to_have_count(len(expected))
+                    assert Counter(page.get_by_role("heading", level=2).all_text_contents()) == Counter(expected)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.get_by_role("link", name=next_link).click()
+            expect(page).to_have_url(root)
+            browser.close()
+            server.shutdown()
+
+
+if __name__ == "__main__":
+    main()
