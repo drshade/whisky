@@ -80,13 +80,14 @@
     , summary =
         "sweet nose with a metallic undertone — bright, floral and rosy, caramel flecks, tart apple and pear; funk (rotten bin, pleasantly) sits in the vapour right at the approach; palate sweet upfront then dry at the back, Sauvignon Blanc minerality again, less oily than the Springbank; smooth numbing finish that doesn't linger. Tied with Springbank 10 for different reasons — this one is sweeter and the more drinkable of the two"
     }
-  , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
-    , price = { amount = 60, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrHigh
-    , tryFirst = False
-    , why = "Opens Campbeltown — oily, fruity, light smoke, loads of character."
-    }
+  , wishlist =
+      None
+        { claudePick : Bool
+        , market : < NlEu | Sa >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , priority : < PrHigh | PrLow | PrMedium >
+        , tryFirst : Bool
+        , why : Text
+        }
   }
 }

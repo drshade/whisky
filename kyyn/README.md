@@ -1,37 +1,32 @@
-# Kyyn catalogue migration
+# Whisky in Kyyn
 
-This first stage adds a Kyyn knowledge base alongside the existing generator.
-The regular `make build` and GitHub workflow are unchanged until the Kyyn
-output has been checked end to end. Don't maintain the two datasets in parallel:
-if data changes before cutover, refresh the import or reconcile the difference.
+The accepted Kyyn root is the source of truth:
 
-- `root/facts/whiskies/` holds the 68 records that drive the catalogue.
-- `root/facts/reference/` holds the 9 facts-only reference records.
-- `root/src/` defines typed contracts, checks catalogue invariants, and renders
-  the existing Markdown via the `catalogue` query.
-- Tasting journals and preferences stay in their original paths. The renderer
-  checks that the linked journal files still exist before writing anything.
+- `root/facts/whiskies/`: catalogue bottles and their ownership, tasting,
+  wishlist and recommendation facets.
+- `root/facts/reference/`: facts-only reference bottles.
+- `root/facts/journals/` and `root/facts/notes/`: Markdown bodies as typed
+  facts. The Markdown files at the old `journal/` and `notes/` paths are
+  generated mirrors, so existing links still work.
+- `root/src/`: the schema, validator, queries and catalogue rendering.
+- `root/views/`: the collection and wishlist browser views.
 
-The data came from the legacy Dhall files at commit `7fb7d23`: imports and
-producer defaults were resolved before materializing the facts; IDs and field
-values were preserved. ABV is stored as exact fixed-point decimal text, as Kyyn
-expects. Priority tags use `PrHigh`, `PrMedium` and `PrLow` to match their
-Haskell constructors.
-
-Kyyn reads its accepted root from Git, not the working tree. Apply this
-patch on a test branch and commit it there before verification.
-
-Install Nix with flakes enabled and Kyyn from the pinned source:
+Install Nix with flakes and [Kyyn's signed cache](https://kyyn.io/#install),
+then install the same Kyyn revision used by CI:
 
 ```sh
 nix profile install github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
-make kyyn-verify
 ```
 
-`kyyn-verify` does not write files. It validates the accepted KB, checks journal
-links, and compares all four generated pages against the checked-in Markdown.
-After parity is confirmed, `make kyyn-build` writes the four pages. Use a Kyyn
-evolution for subsequent edits, rather than hand-editing accepted fact files.
+From the repository root, `make build` regenerates the four catalogue
+Markdown pages and document mirrors. `make verify` validates the accepted
+root and checks every generated file. Neither command needs a separate GHC or
+Cabal installation. Kyyn reads accepted changes from Git; use an evolution
+to propose, check and accept data changes (see `kyyn-v2 guide`).
+
+Do not edit generated Markdown directly. Journals and notes stay out of the
+GitHub Pages artifact. To remind you to tidy the wishlist, Kyyn warns when an
+open or sealed bottle is also wishlisted; finished bottles can be wishlisted again.
 
 ## Browse the collection
 

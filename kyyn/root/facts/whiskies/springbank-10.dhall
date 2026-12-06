@@ -80,14 +80,14 @@
     , summary =
         "thick and full-bodied; not sweet — umami and soy sauce, dark caramel, pear, overripe banana, a Sauvignon Blanc minerality; long tongue-coating finish with a mild anaesthetic burn. Not an all-day drinker but genuinely special — the one to pour when you want something interesting. Tied with Kilkerran 12 for different reasons: this is the more complex of the two, but the less drinkable"
     }
-  , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
-    , price = { amount = 90, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrHigh
-    , tryFirst = True
-    , why =
-        "The Campbeltown icon — oily, briny, dunnage funk. Allocated, so taste before chasing a bottle."
-    }
+  , wishlist =
+      None
+        { claudePick : Bool
+        , market : < NlEu | Sa >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , priority : < PrHigh | PrLow | PrMedium >
+        , tryFirst : Bool
+        , why : Text
+        }
   }
 }

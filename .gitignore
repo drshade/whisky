@@ -1,10 +1,5 @@
-dist-newstyle/
 dist/
-.ghc.environment.*
-*.hi
-*.o
-*.dyn_hi
-*.dyn_o
+__pycache__/
 .DS_Store
 
 # Local Kyyn state

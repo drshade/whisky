@@ -1,6 +1,6 @@
 # Collection
 
-> What I currently own. **Generated from `whiskies/*.dhall` — do not edit by hand.**
+> What I currently own. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**
 
 | Bottle | Distillery | Region | Type | ABV | Age | Status | Paid | Bought | Rating | Journal |
 |---|---|---|---|---|---|---|---|---|---|---|

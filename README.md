@@ -1,7 +1,7 @@
 # 🥃 Whisky Collection
 
-> At-a-glance dashboard. **Generated from `whiskies/*.dhall` — do not edit by hand.**
-> Run `cabal run whisky-catalogue` to regenerate after changing the data.
+> At-a-glance dashboard. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**
+> Run `make kyyn-build` to regenerate after changing the data.
 
 ## Stats
 
@@ -74,8 +74,6 @@ not owned · `*` = low-confidence rating.
 - **Aberlour A'bunadh** (Speyside) — ~€60
 - **Amrut Fusion** (India) — ~€42
 - **GlenDronach 15 Revival** (Highland) — ~€90
-- **Kilkerran 12** (Campbeltown) — ~€60
-- **Nikka From The Barrel** (Japan) — ~€55
 - **Redbreast 12** (Ireland) — ~€42
 - **Wild Turkey Rare Breed** (Kentucky) — ~€50
 
@@ -83,4 +81,4 @@ not owned · `*` = low-confidence rating.
 
 [`docs/collection.md`](docs/collection.md) · [`docs/wishlist.md`](docs/wishlist.md) · [`docs/recommendations.md`](docs/recommendations.md) · [`notes/preferences.md`](notes/preferences.md) · [`notes/goals.md`](notes/goals.md) · [`journal/`](journal/)
 
-_Data lives in `whiskies/*.dhall`; run `cabal run whisky-catalogue` to regenerate._
+_Data lives in `kyyn/root/facts/whiskies/`; run `make kyyn-build` to regenerate._

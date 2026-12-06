@@ -14,21 +14,6 @@ PAGES = {
     "wishlist": "docs/wishlist.md",
     "recommendations": "docs/recommendations.md",
 }
-# Only the generated source/build notices are intentionally different.
-NOTICES = {
-    "`kyyn/root/facts/whiskies/`": "`whiskies/*.dhall`",
-    "`make kyyn-build`": "`cabal run whisky-catalogue`",
-}
-
-def legacy_notice(text):
-    lines = text.splitlines(keepends=True)
-    for i, line in enumerate(lines):
-        if line.startswith(("> ", "_Data lives in ")):
-            for kyyn, legacy in NOTICES.items():
-                line = line.replace(kyyn, legacy)
-            lines[i] = line
-    return "".join(lines)
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kyyn", default="kyyn-v2")
@@ -43,7 +28,7 @@ def main():
         cwd=REPO, text=True,
     )
     if checked_in.returncode or pending.strip():
-        raise SystemExit("Commit the Kyyn root on your test branch first; Kyyn reads the accepted Git revision.")
+        raise SystemExit("Commit the Kyyn root first; Kyyn reads the accepted Git revision.")
     base = [args.kyyn, "--kb", str(REPO / "kyyn")]
     subprocess.run(base + ["root", "check"], cwd=REPO, check=True, stdout=sys.stderr)
     raw = subprocess.check_output(
@@ -76,7 +61,7 @@ def main():
         failed = False
         for path, current in outputs.items():
             previous = (REPO / path).read_bytes().decode() if (REPO / path).exists() else ""
-            if previous == current or (path not in mirrors and previous == legacy_notice(current)):
+            if previous == current:
                 continue
             failed = True
             sys.stdout.writelines(difflib.unified_diff(

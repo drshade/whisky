@@ -1,6 +1,6 @@
 # Wishlist
 
-> Whiskies to buy or try. **Generated from `whiskies/*.dhall` — do not edit by hand.**
+> Whiskies to buy or try. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**
 > Priority: high · medium · low. 💡 = Claude pick.
 
 ## Buy targets
@@ -10,8 +10,6 @@
 | Aberlour A'bunadh | Speyside | Single malt | high | ~€60 | Best off-shelf profile match: cask-strength oloroso sherry bomb = sweetness + complexity + earned strength. Fills the sherried-Speyside gap. |
 | 💡 Amrut Fusion | India | Single malt | high | ~€42 | Opens world whisky — part-peated, rich and complex. Cult favourite. |
 | 💡 GlenDronach 15 Revival | Highland | Single malt | high | ~€90 | Deep dried-fruit sherry; sweetness + complexity bullseye. |
-| 💡 Kilkerran 12 | Campbeltown | Single malt | high | ~€60 | Opens Campbeltown — oily, fruity, light smoke, loads of character. |
-| 💡 Nikka From The Barrel | Japan | Blend | high | ~€55 | Opens Japan — intense, spicy, layered at 51.4%. Strength that earns its complexity. |
 | 💡 Redbreast 12 | Ireland | Single pot still | high | ~€42 | Opens Irish pot still — lush, sherried, complex. Sampled at dinner, confirmed buy. |
 | 💡 Wild Turkey Rare Breed | Kentucky | Bourbon | high | ~€50 | The easy, available complex-bourbon buy in NL/EU — barrel-strength, rich, great value. Best first answer to my 'complex bourbon' gap. |
 | 💡 Bain's Cape Mountain | South Africa | Single grain | medium | ~R280 | SA-trip buy — R280/~€14, exceptional price-to-quality. Tasted: ordinary but decent and totally inoffensive. At this price a no-brainer for a casual pour or guests. |
@@ -32,7 +30,6 @@
 
 | Bottle | Region | Type | Priority | ~Price | Why |
 |---|---|---|---|---|---|
-| 💡 Springbank 10 | Campbeltown | Single malt | high | ~€90 | The Campbeltown icon — oily, briny, dunnage funk. Allocated, so taste before chasing a bottle. |
 | Brûlée Royale | Scotland (blend) | Blended malt | medium | ~€150 | Tjaard's rec. Dessert-forward blended malt (Clynelish, Benrinnes, Ardbeg) — crème brûlée-inspired, 49% NCF. Limited edition (~8,500 bottles). ~€150 puts it above budget; sample before committing. |
 | 💡 Compass Box Flaming Heart | Scotland (blend) | Blended malt | medium | ~€120 | I click with Compass Box (Hedonism #1) — this is their peat + complexity flagship. Taste before buying. |
 | GlenAllachie 15 | Speyside | Single malt | medium | ~€80 | User pick. Either/or with GlenAllachie 12 — same distillery, more intensity and cask complexity. WA 92. |

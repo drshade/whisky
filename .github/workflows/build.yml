@@ -1,51 +1,45 @@
-name: build
-
-# Regenerates the catalogue markdown from the Dhall data and commits it back.
-# You only ever edit whiskies/*.dhall (+ schema / notes) and push — the bot keeps
-# README.md and docs/ in sync. (Pushes made with GITHUB_TOKEN don't trigger another
-# run, so this doesn't loop.)
+name: Whisky catalogue Markdown
 
 on:
   push:
+    branches: [main]
+    paths:
+      - 'kyyn/root/**'
+      - 'scripts/render-kyyn.py'
+      - 'Makefile'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: whisky-catalogue-markdown
+  cancel-in-progress: false
+
 jobs:
   generate:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-
-      - uses: haskell-actions/setup@v2
-        id: setup
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
         with:
-          ghc-version: '9.12.2'
-          cabal-version: '3.14.2.0'
-
-      - name: Cache cabal store + build
-        uses: actions/cache@v5
-        with:
-          path: |
-            ${{ steps.setup.outputs.cabal-store }}
-            dist-newstyle
-          key: ${{ runner.os }}-ghc9.12.2-${{ hashFiles('**/*.cabal', 'cabal.project') }}
-          restore-keys: ${{ runner.os }}-ghc9.12.2-
-
-      - run: cabal update
-      - run: cabal build
-
-      - name: Regenerate docs (also runs the validation pass)
-        run: cabal run -v0 whisky-catalogue
-
-      - name: Commit regenerated docs if they changed
+          extra_nix_config: |
+            extra-substituters = https://kyyn.cachix.org
+            extra-trusted-public-keys = kyyn.cachix.org-1:MJy1+uDpHuKF14fpHa11wm5CU07WLL0VQ1lrJV1SIBk=
+      - name: Install cached Kyyn host
+        run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
+      - name: Generate and verify Markdown
         run: |
-          if git diff --quiet -- README.md docs/; then
-            echo "Docs already in sync — nothing to commit."
-          else
-            git config user.name  "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md docs/
-            git commit -m "chore: regenerate catalogue docs [skip ci]"
-            git push
-          fi
+          make build
+          make verify
+      - name: Commit generated Markdown
+        run: |
+          git add -- README.md docs/collection.md docs/recommendations.md docs/wishlist.md journal/ notes/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: regenerate catalogue docs [skip ci]"
+          git push origin HEAD:main

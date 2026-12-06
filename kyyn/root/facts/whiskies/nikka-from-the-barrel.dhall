@@ -80,14 +80,14 @@
     , rating = 90
     , summary = "One of my favourites."
     }
-  , wishlist = Some
-    { claudePick = True
-    , market = < NlEu | Sa >.NlEu
-    , price = { amount = 55, currency = < Eur | Zar >.Eur }
-    , priority = < PrHigh | PrLow | PrMedium >.PrHigh
-    , tryFirst = False
-    , why =
-        "Opens Japan — intense, spicy, layered at 51.4%. Strength that earns its complexity."
-    }
+  , wishlist =
+      None
+        { claudePick : Bool
+        , market : < NlEu | Sa >
+        , price : { amount : Natural, currency : < Eur | Zar > }
+        , priority : < PrHigh | PrLow | PrMedium >
+        , tryFirst : Bool
+        , why : Text
+        }
   }
 }

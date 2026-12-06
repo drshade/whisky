@@ -6,7 +6,7 @@ import Kyyn.Schema (Fact(..), FactId(..))
 import Kyyn.Validation
 import Schema
 import qualified Whisky.Render as Render
-import Whisky.Types (Whisky(..), Tasting(..))
+import Whisky.Types (Whisky(..), Tasting(..), Ownership(..), Status(..))
 
 validate :: Root -> ValidationReport
 validate (Root catalogue refs journals notes) = ValidationReport $
@@ -18,6 +18,10 @@ validate (Root catalogue refs journals notes) = ValidationReport $
      | Fact _ bottle <- allFacts, bottle.abv < 0 || bottle.abv > 100 ]
   <> [ errorDiagnostic "whisky.rating" ("Rating above 100: " <> bottle.id)
      | Fact _ bottle <- allFacts, Just tasting <- [bottle.tasting], tasting.rating > 100 ]
+  <> [ Diagnostic Warning "whisky.owned-wishlist"
+         ("Already in the collection and still wishlisted: " <> bottle.name) Nothing
+     | Fact _ bottle <- catalogue, Just ownership <- [bottle.ownership]
+     , ownership.status /= Finished, Just _ <- [bottle.wishlist] ]
   <> [ errorDiagnostic "whisky.journal" ("Unknown journal: " <> path)
      | Fact _ bottle <- catalogue, Just tasting <- [bottle.tasting], Just path <- [tasting.journal]
      , path `notElem` ["journal/" <> key <> ".md" | Fact (FactId key) _ <- journals] ]
