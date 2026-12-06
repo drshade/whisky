@@ -3,6 +3,7 @@ import argparse
 import difflib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -50,21 +51,32 @@ def main():
         cwd=REPO, text=True, encoding="utf-8",
     )
     docs = json.loads(raw)["result"]
-    journals = (REPO / "journal").resolve()
+    mirrors = {}
+    for item in docs["markdownFiles"]:
+        path, body = item["path"], item["body"]
+        if not re.fullmatch(r"(journal|notes)/[a-zA-Z0-9_-]+\.md", path) or path in mirrors:
+            raise SystemExit(f"Invalid or duplicate document path: {path}")
+        if not isinstance(body, str) or (REPO / path).resolve() != REPO / path:
+            raise SystemExit(f"Invalid Markdown mirror: {path}")
+        mirrors[path] = body
     for path in docs["journalPaths"]:
-        target = (REPO / path).resolve()
-        if not target.is_relative_to(journals) or not target.is_file():
-            raise SystemExit(f"Invalid or missing tasting journal: {path}")
+        if not path.startswith("journal/") or path not in mirrors:
+            raise SystemExit(f"Unknown tasting journal: {path}")
+    existing = {p.relative_to(REPO).as_posix() for folder in ("journal", "notes")
+                for p in (REPO / folder).glob("*.md")}
+    if stale := existing - mirrors.keys():
+        raise SystemExit(f"Markdown files without accepted facts: {sorted(stale)}")
     for warning in docs["warnings"]:
         print(f"Catalogue warning: {warning}", file=sys.stderr)
     outputs = {path: docs[key] for key, path in PAGES.items()}
     if not all(isinstance(value, str) for value in outputs.values()):
         raise SystemExit("Kyyn query did not return Markdown for every page")
+    outputs.update(mirrors)
     if args.check:
         failed = False
         for path, current in outputs.items():
-            previous = (REPO / path).read_text(encoding="utf-8")
-            if previous == current or previous == legacy_notice(current):
+            previous = (REPO / path).read_bytes().decode() if (REPO / path).exists() else ""
+            if previous == current or (path not in mirrors and previous == legacy_notice(current)):
                 continue
             failed = True
             sys.stdout.writelines(difflib.unified_diff(
@@ -73,10 +85,11 @@ def main():
             ))
         if failed:
             raise SystemExit("Kyyn output differs from the checked-in catalogue")
-        print("All four Kyyn pages match the checked-in catalogue (excluding build notices).")
+        print("Catalogue pages and Markdown mirrors match the accepted Kyyn data.")
     else:
         for path, current in outputs.items():
-            (REPO / path).write_text(current, encoding="utf-8")
+            (REPO / path).parent.mkdir(parents=True, exist_ok=True)
+            (REPO / path).write_bytes(current.encode())
 
 if __name__ == "__main__":
     main()

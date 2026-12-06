@@ -7,6 +7,7 @@ on:
       - 'kyyn/root/**'
       - 'scripts/export-collection.py'
       - 'scripts/test-pages.py'
+      - 'scripts/render-kyyn.py'
       - 'Makefile'
       - '.github/workflows/collection-pages.yml'
   workflow_dispatch:
@@ -21,6 +22,9 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    outputs:
+      collection_hash: ${{ steps.snapshots.outputs.collection }}
+      wishlist_hash: ${{ steps.snapshots.outputs.wishlist }}
     timeout-minutes: 45
     permissions:
       contents: read
@@ -35,6 +39,8 @@ jobs:
             extra-trusted-public-keys = kyyn.cachix.org-1:MJy1+uDpHuKF14fpHa11wm5CU07WLL0VQ1lrJV1SIBk=
       - name: Install cached Kyyn host
         run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
+      - name: Verify the catalogue and Markdown mirrors
+        run: make kyyn-verify
       - name: Export the committed collection and wishlist
         run: make kyyn-collection-pages
       - name: Test both exported pages under the project URL prefix
@@ -42,6 +48,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/pages-test"
           "$RUNNER_TEMP/pages-test/bin/pip" install playwright==1.56.0
           "$RUNNER_TEMP/pages-test/bin/python" scripts/test-pages.py
+      - name: Identify tested public snapshots
+        id: snapshots
+        run: |
+          echo "collection=$(sha256sum dist/collection/collection.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "wishlist=$(sha256sum dist/collection/wishlist/wishlist.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist/collection
@@ -59,3 +70,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify deployed snapshots
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          COLLECTION_HASH: ${{ needs.build.outputs.collection_hash }}
+          WISHLIST_HASH: ${{ needs.build.outputs.wishlist_hash }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 15 "${PAGE_URL%/}/collection.json?rev=$GITHUB_SHA" -o collection.json &&
+               curl -fsSL --max-time 15 "${PAGE_URL%/}/wishlist/wishlist.json?rev=$GITHUB_SHA" -o wishlist.json &&
+               printf '%s  %s\n' "$COLLECTION_HASH" collection.json "$WISHLIST_HASH" wishlist.json | sha256sum --check; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
