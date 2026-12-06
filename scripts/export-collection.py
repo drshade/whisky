@@ -9,9 +9,9 @@ DEST = REPO / "dist/collection"
 HOST = '<script src="/kb/kyyn.js" defer></script>'
 PUBLIC_FIELDS = {
     "collection": {"bottle", "distillery", "region", "style", "age", "abv",
-                   "status", "rating", "tentative"},
+                   "status", "rating", "tentative", "journalEntry"},
     "wishlist": {"bottle", "region", "style", "priority", "price", "why",
-                 "tryFirst", "claudePick"},
+                 "tryFirst", "claudePick", "journalEntry"},
     "journal": {"id", "body"},
 }
 

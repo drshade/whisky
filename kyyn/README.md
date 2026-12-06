@@ -10,7 +10,7 @@ The accepted Kyyn root is the source of truth:
   GitHub catalogue point to the matching entries in the public journal. `notes/` remains a
   generated mirror.
 - `root/src/`: the schema, validator, queries and catalogue rendering.
-- `root/views/`: the collection and wishlist browser views.
+- `root/views/`: the collection, wishlist and journal browser views.
 
 Install Nix with flakes and [Kyyn's signed cache](https://kyyn.io/#install),
 then install the same Kyyn revision used by CI:
@@ -52,8 +52,8 @@ Rebuild the artifact after accepting catalogue changes.
 
 The same export includes the wishlist at `/wishlist/` relative to the site
 root. In Kyyn, open `/kb/views/wishlist/` or execute
-`kyyn-v2 --kb kyyn --json root query execute wishlist`. Both views link to
-each other. After export, `python3 scripts/test-pages.py` checks the rendered
+`kyyn-v2 --kb kyyn --json root query execute wishlist`. Both views link to each other. When a bottle has a published
+journal entry, its card links directly to the tasting notes. After export, `python3 scripts/test-pages.py` checks the rendered
 pages with Python Playwright and Chrome or Chromium under the GitHub Pages project prefix.
 
 ## Browse the tasting journal in Kyyn

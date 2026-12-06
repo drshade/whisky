@@ -20,6 +20,14 @@ function card(row) {
   item.append(element("h2", row.bottle), element("p", row.distillery + " · " + row.region),
     element("p", [row.style, Number(row.abv) + "% ABV", age].join(" · ")),
     element("p", row.status.tag + " · " + score));
+  if (row.journalEntry?.tag === "Some") {
+    const link = element("a", "Read tasting notes");
+    const target = new URL(document.querySelector("nav [data-journal]").href);
+    target.searchParams.set("entry", row.journalEntry.value);
+    link.href = target.href;
+    link.className = "journal-link";
+    item.append(link);
+  }
   return item;
 }
 

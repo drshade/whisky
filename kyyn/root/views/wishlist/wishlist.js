@@ -20,6 +20,14 @@ function card(row) {
   item.append(line("h2", row.bottle), line("p", [row.region, row.style, row.price].join(" · ")),
     line("p", row.why), line("p", [categoryLabel(row), priorities[row.priority.tag] + " priority",
       ...(row.claudePick ? ["Claude pick"] : [])].join(" · ")));
+  if (row.journalEntry?.tag === "Some") {
+    const link = line("a", "Read tasting notes");
+    const target = new URL(document.querySelector("nav [data-journal]").href);
+    target.searchParams.set("entry", row.journalEntry.value);
+    link.href = target.href;
+    link.className = "journal-link";
+    item.append(link);
+  }
   return item;
 }
 
