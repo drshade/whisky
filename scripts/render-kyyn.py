@@ -8,6 +8,12 @@ import subprocess
 import sys
 from urllib.parse import urlencode
 
+SITE_URL = "https://drshade.github.io/whisky/"
+README_NAV = (
+    f"**Browse on GitHub Pages:** [Collection]({SITE_URL}) · "
+    f"[Wishlist]({SITE_URL}wishlist/) · [Journal]({SITE_URL}journal/)"
+)
+
 REPO = Path(__file__).resolve().parents[1]
 PAGES = {
     "readme": "README.md",
@@ -56,7 +62,7 @@ def main():
             target = f"kyyn/root/facts/journals/{name}.dhall"
             if (REPO / target).is_file():
                 journal_targets[path] = (
-                    "https://drshade.github.io/whisky/journal/?" + urlencode({"entry": key})
+                    SITE_URL + "journal/?" + urlencode({"entry": key})
                 )
                 break
         else:
@@ -77,6 +83,10 @@ def main():
             lambda m: journal_targets[m[2]],
             current,
         )
+    heading, separator, body = outputs["README.md"].partition("\n\n")
+    if not separator or not heading.startswith("# "):
+        raise SystemExit("Expected the generated README to start with a Markdown heading")
+    outputs["README.md"] = heading + separator + README_NAV + "\n\n" + body
     outputs.update(mirrors)
     if args.check:
         failed = False

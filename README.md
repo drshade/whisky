@@ -1,5 +1,7 @@
 # 🥃 Whisky Collection
 
+**Browse on GitHub Pages:** [Collection](https://drshade.github.io/whisky/) · [Wishlist](https://drshade.github.io/whisky/wishlist/) · [Journal](https://drshade.github.io/whisky/journal/)
+
 > At-a-glance dashboard. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**
 > Run `make kyyn-build` to regenerate after changing the data.
 
