@@ -19,7 +19,10 @@ jobs:
             extra-substituters = https://kyyn.cachix.org
             extra-trusted-public-keys = kyyn.cachix.org-1:MJy1+uDpHuKF14fpHa11wm5CU07WLL0VQ1lrJV1SIBk=
       - name: Install cached Kyyn host
-        run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
+        run: |
+          host=/nix/store/pyb5xx3scz81z1zaq4rdyl0ys8si39i2-kyyn-0.1.0.0
+          nix-store --realise "$host" --max-jobs 0
+          echo "$host/bin" >> "$GITHUB_PATH"
       - name: Accept the typed evolution and verify the catalogue
         run: |
           set -eu
