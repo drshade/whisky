@@ -66,4 +66,5 @@
 , "widow-jane-baby-jane"
 , "wild-turkey-rare-breed"
 , "woodford-double-oaked"
+, "fettercairn-12"
 ]

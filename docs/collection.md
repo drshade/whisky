@@ -24,10 +24,11 @@
 | West Cork Maritime Release 10 Sherry Cask | West Cork Distillers | Ireland | Single malt | 43% | 10 | open |  | Gift | — |  |
 | Baby Jane | Widow Jane | USA | Bourbon | 45.5% | NAS | open |  |  | 80* | [notes](https://drshade.github.io/whisky/journal/?entry=2026-05-29-widow-jane-baby-jane) |
 | Woodford Double Oaked | Woodford Reserve | Kentucky | Bourbon | 45.2% | NAS | open |  |  | 84 | [notes](https://drshade.github.io/whisky/journal/?entry=2026-05-29-woodford-double-oaked) |
+| Fettercairn 12 | Fettercairn | Highland | Single malt | 40% | 12 | open |  |  | — |  |
 
 ## Summary
 
-- **Owned:** 20 bottles — 20 open, 0 sealed
-- **By style:** 9 Single malt · 1 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
-- **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 3 Highland · 2 Campbeltown · 1 Japan · 2 Canada · 1 Ireland · 1 USA
-- **Tasted & rated:** 19 / 20
+- **Owned:** 21 bottles — 21 open, 0 sealed
+- **By style:** 10 Single malt · 1 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
+- **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 4 Highland · 2 Campbeltown · 1 Japan · 2 Canada · 1 Ireland · 1 USA
+- **Tasted & rated:** 19 / 21
