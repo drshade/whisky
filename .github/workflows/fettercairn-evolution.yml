@@ -52,7 +52,7 @@ jobs:
           bottle = W.MkWhisky "fettercairn-12" "Fettercairn 12"
             (W.MkProducer "Fettercairn" W.Distillery W.Highland) W.SingleMalt
             40 (Just 12) ["American white oak ex-bourbon barrels"]
-            (Just (W.MkOwnership W.Sealed Nothing Nothing Nothing))
+            (Just (W.MkOwnership W.Open Nothing Nothing Nothing))
             Nothing Nothing Nothing
             [W.MkExternalNotes
               "Fettercairn — https://www.fettercairnwhisky.com/en-gb/our-whisky/signature-collection/12-year-old/"
@@ -69,7 +69,7 @@ jobs:
           git commit -qm 'Apply accepted evolution'
           make build
           make verify
-          kyyn-v2 --kb kyyn --json root query execute collection | jq -e '[.result[] | select(.bottle=="Fettercairn 12")] | length==1 and .[0].status.tag=="Sealed" and .[0].rating.tag=="None"'
+          kyyn-v2 --kb kyyn --json root query execute collection | jq -e '[.result[] | select(.bottle=="Fettercairn 12")] | length==1 and .[0].status.tag=="Open" and .[0].rating.tag=="None"'
           git diff --binary HEAD^ -- kyyn/root README.md docs notes > "$RUNNER_TEMP/result.patch"
           echo "BEGIN_VERIFIED_PATCH"
           gzip -n -c "$RUNNER_TEMP/result.patch" | base64
