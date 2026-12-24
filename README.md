@@ -35,8 +35,8 @@
 | 17 | Wayne Gretzky No. 99 Maple Cask | Canada | 70 | same cheap fiery base as the Red Cask but with a definite maple syrup note; alcohol overwhelms, sweetness never really lands; saved slightly by the maple character |
 | 18 | [Glenmorangie Duthac](https://drshade.github.io/whisky/journal/?entry=2026-05-29-glenmorangie-duthac) | Highland | 68 | bland, bitter edge |
 | 19 | Wayne Gretzky No. 99 Red Cask | Canada | 65 | cheap and fiery, no real flavour notes — young, unmatured base overwhelms any character; possibly better as a mixer |
-| — | West Cork Maritime Release 10 Sherry Cask | Ireland | _sealed_ | not yet tasted |
-| — | Fettercairn 12 | Highland | _sealed_ | not yet tasted |
+| — | West Cork Maritime Release 10 Sherry Cask | Ireland | — | not yet tasted |
+| — | Fettercairn 12 | Highland | — | not yet tasted |
 
 ## Tasting log — everything tasted
 
