@@ -31,6 +31,16 @@ def main():
             for view, path, next_link in [("collection", "", "Wishlist"),
                                           ("wishlist", "wishlist/", "Collection")]:
                 rows = json.loads((site / path / (view + ".json")).read_text())
+                if view == "collection":
+                    # Open and sealed bottles alike have no rank or score until rated.
+                    readme = Path("README.md").read_text(encoding="utf-8")
+                    ranked = readme.split("## Ranked collection\n", 1)[1].split("\n## ", 1)[0]
+                    expected_unrated = Counter(
+                        f"| — | {row['bottle']} | {row['region']} | — | not yet tasted |"
+                        for row in rows if row["rating"]["tag"] == "None"
+                    )
+                    actual = Counter(ranked.splitlines())
+                    assert not expected_unrated - actual, "Missing unrated rows in the README ranking"
                 expect(page).to_have_url(urljoin(root, path))
                 summary = f"{len(rows)} of {len(rows)} bottles" if rows else "No matching bottles."
                 expect(page.get_by_role("status")).to_have_text(summary)

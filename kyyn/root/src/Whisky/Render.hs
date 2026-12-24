@@ -146,15 +146,15 @@ statsBlock ws =
   where
     ownedStatus s w = fmap (.status) w.ownership == Just s
 
--- | Owned + tasted, ranked by rating (ties share a rank); sealed listed after.
+-- | Owned + tasted, ranked by rating (ties share a rank); unrated bottles follow.
 rankedTable :: [Whisky] -> Text
 rankedTable ws =
   let tasted = sortOn (Down . ratingMay) (filter (\w -> isOwned w && isTasted w) ws)
-      sealed = filter (\w -> isOwned w && not (isTasted w)) ws
+      unrated = filter (\w -> isOwned w && not (isTasted w)) ws
       rankOf w = 1 + length (filter (\x -> ratingMay x > ratingMay w) tasted)
       tastedRows = map (\w -> [T.pack (show (rankOf w)), nameCell w, regionLabel w, ratingCell w, summaryOf w]) tasted
-      sealedRows = map (\w -> ["—", nameCell w, regionLabel w, "_sealed_", "not yet tasted"]) sealed
-  in table ["#", "Bottle", "Region", "Rating", "In a word"] (tastedRows <> sealedRows)
+      unratedRows = map (\w -> ["—", nameCell w, regionLabel w, ratingCell w, "not yet tasted"]) unrated
+  in table ["#", "Bottle", "Region", "Rating", "In a word"] (tastedRows <> unratedRows)
   where
     summaryOf w = maybe "" (.summary) w.tasting
     nameCell w = case w.tasting >>= (.journal) of
