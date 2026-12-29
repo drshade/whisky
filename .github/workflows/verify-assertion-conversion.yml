@@ -42,7 +42,19 @@ jobs:
             if [ "$query" = catalogue ]; then
               sed -i -e 's|kyyn/root/facts/whiskies/|kyyn/root/assertions.jsonl|g' -e 's|Kyyn journal facts](kyyn/root/facts/journals/)|Kyyn journal assertions](kyyn/root/assertions.jsonl)|g' "$RUNNER_TEMP/catalogue.old"
             fi
-            cmp "$RUNNER_TEMP/$query.old" "$RUNNER_TEMP/$query.new"
+            python3 - "$RUNNER_TEMP/$query" <<'PYCOMPARE'
+          import difflib, json, sys
+          prefix = sys.argv[1]
+          a,b = [json.load(open(prefix+ext)) for ext in [".old",".new"]]
+          if a != b:
+              for key in a if isinstance(a,dict) else ["rows"]:
+                  x,y=(a[key],b[key]) if isinstance(a,dict) else (a,b)
+                  if x!=y:
+                      old=x.splitlines() if isinstance(x,str) else [str(i) for i in x]
+                      new=y.splitlines() if isinstance(y,str) else [str(i) for i in y]
+                      print(key, [(line[:160]) for line in list(difflib.unified_diff(old,new,n=0))[:10]])
+              raise SystemExit("Query parity failed")
+          PYCOMPARE
             echo "$query matches"
           done
           python3 -m venv "$RUNNER_TEMP/test"
