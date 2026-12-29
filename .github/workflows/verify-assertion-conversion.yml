@@ -1,0 +1,53 @@
+name: Verify whisky assertion migration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-assertion-conversion.yml', '.github/whisky-migration.patch.gz']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+        with:
+          extra_nix_config: |
+            extra-substituters = https://kyyn.cachix.org
+            extra-trusted-public-keys = kyyn.cachix.org-1:MJy1+uDpHuKF14fpHa11wm5CU07WLL0VQ1lrJV1SIBk=
+      - name: Compare accepted roots and all registered query results
+        run: |
+          set -eu
+          old=/nix/store/pyb5xx3scz81z1zaq4rdyl0ys8si39i2-kyyn-0.1.0.0
+          new=/nix/store/yn2zign08d14i002z3q7l03rz99cd9pc-kyyn-0.1.0.0
+          nix-store --realise "$old" "$new" --max-jobs 0
+          git config user.name Verification
+          git config user.email verify@localhost
+          export KYYN="$old/bin/kyyn-v2"
+          make verify
+          for query in catalogue collection wishlist journal; do
+            "$KYYN" --kb kyyn --json root query execute "$query" | jq -S '.result' > "$RUNNER_TEMP/$query.old"
+          done
+          gzip -dc .github/whisky-migration.patch.gz | git apply --index
+          git commit -qm 'Verify candidate'
+          export KYYN="$new/bin/kyyn-v2"
+          make build
+          make verify
+          make kyyn-collection-pages
+          for query in catalogue collection wishlist journal; do
+            "$KYYN" --kb kyyn --json root query execute "$query" | jq -S '.result' > "$RUNNER_TEMP/$query.new"
+            if [ "$query" = catalogue ]; then
+              sed -i -e 's|kyyn/root/facts/whiskies/|kyyn/root/assertions.jsonl|g' -e 's|Kyyn journal facts](kyyn/root/facts/journals/)|Kyyn journal assertions](kyyn/root/assertions.jsonl)|g' "$RUNNER_TEMP/catalogue.old"
+            fi
+            cmp "$RUNNER_TEMP/$query.old" "$RUNNER_TEMP/$query.new"
+            echo "$query matches"
+          done
+          python3 -m venv "$RUNNER_TEMP/test"
+          "$RUNNER_TEMP/test/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/test/bin/python" scripts/test-pages.py
+          echo BEGIN_VERIFIED_DOCS
+          git diff --binary HEAD -- README.md docs notes | gzip -nc | base64
+          echo END_VERIFIED_DOCS
