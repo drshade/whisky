@@ -1,6 +1,6 @@
 # Wishlist
 
-> Whiskies to buy or try. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**
+> Whiskies to buy or try. **Generated from `kyyn/root/assertions.jsonl` — do not edit by hand.**
 > Priority: high · medium · low. 💡 = Claude pick.
 
 ## Buy targets

@@ -36,7 +36,7 @@ import Data.Fixed (Fixed, E2)
 import Data.Text (Text)
 import qualified Data.Text as Text
 import GHC.Generics (Generic)
-import Kyyn.Schema (Contract)
+import Kyyn.Schema (Contract, EntityId)
 import Numeric.Natural (Natural)
 
 -- ============================================================================
@@ -98,7 +98,7 @@ data Tasting = MkTasting
   { rating :: Natural
   , confidence :: Confidence
   , summary :: Text
-  , journal :: Maybe Text
+  , journal :: Maybe EntityId
   }
   deriving stock (Generic, Show, Eq)
   deriving anyclass (Contract)

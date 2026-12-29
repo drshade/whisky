@@ -12,8 +12,8 @@ Kyyn's accepted root at `kyyn/root/` is the only source of truth. See
   dram has a tasting facet without ownership. Use low confidence if Tom says
   a score is tentative. See [the rating scale and preferences](notes/preferences.md).
 - Store a journal's original Markdown in the Kyyn journals collection, using
-  the [template fact](kyyn/root/facts/journals/_template.dhall). Use
-  `journal/<id>.md` as the tasting's logical journal reference. The Markdown
+  the `_template` journal assertion. Use
+  the journal entity ID as the tasting's reference. The Markdown
   catalogue links to the matching entry in the public journal view.
 - A wishlist entry is separate from ownership and recommendations. Open or
   sealed bottles also on the wishlist raise an advisory warning; a finished

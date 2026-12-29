@@ -1,12 +1,12 @@
 module Wishlist where
 
+import CatalogueData
+import qualified Kyyn.Root as KB
+import Kyyn.Schema (Contract)
+import Kyyn.Mandate (Caller)
 import Data.Text (Text)
 import GHC.Generics (Generic)
 import qualified Journal
-import Kyyn.Query (Query, readCollection)
-import Kyyn.Schema (Contract, Fact(..))
-import qualified KyynQueryBindings as Bindings
-import Schema (Root)
 import qualified Whisky.Types as W
 
 type Args = ()
@@ -26,12 +26,12 @@ data Row = Row
 
 type Rows = [Row]
 
-wishlist :: Args -> Query Root Rows
-wishlist () = do
-  facts <- readCollection Bindings.whiskies
-  entries <- Journal.journal ()
+wishlist :: Caller -> Args -> KB.Query Rows
+wishlist caller () = do
+  facts <- catalogueRows
+  entries <- Journal.journal caller ()
   pure [ Row w.name (W.regionLabel w) (W.typeLabel w) wish.priority
              (W.priceLabel wish.price) wish.why wish.tryFirst wish.claudePick (Journal.entryFor entries w)
-       | Fact _ w <- facts
+       | (_, w) <- facts
        , Just wish <- [w.wishlist]
        ]

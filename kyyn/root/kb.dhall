@@ -2,7 +2,7 @@
 , views = [ { name = "collection", description = "Browse currently owned whiskies", path = "views/collection/index.html" }
           , { name = "wishlist", description = "Browse buy targets and whiskies to try first", path = "views/wishlist/index.html" }
           , { name = "journal", description = "Browse and search tasting journal entries", path = "views/journal/index.html" } ]
-, schemaType = "Schema.Root"
+, attributes = [ "Schema.whiskies", "Schema.reference", "Schema.journals", "Schema.notes", "Schema.cataloguePosition" ]
 , schemaMetadata = "Schema.metadata"
 , validator = "Validate.validate"
 , queries =

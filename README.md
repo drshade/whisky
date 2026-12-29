@@ -2,7 +2,7 @@
 
 **Browse on GitHub Pages:** [Collection](https://drshade.github.io/whisky/) · [Wishlist](https://drshade.github.io/whisky/wishlist/) · [Journal](https://drshade.github.io/whisky/journal/)
 
-> At-a-glance dashboard. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**
+> At-a-glance dashboard. **Generated from `kyyn/root/assertions.jsonl` — do not edit by hand.**
 > Run `make kyyn-build` to regenerate after changing the data.
 
 ## Stats
@@ -82,6 +82,6 @@ not owned · `*` = low-confidence rating.
 
 ## More
 
-[`docs/collection.md`](docs/collection.md) · [`docs/wishlist.md`](docs/wishlist.md) · [`docs/recommendations.md`](docs/recommendations.md) · [`notes/preferences.md`](notes/preferences.md) · [`notes/goals.md`](notes/goals.md) · [Kyyn journal facts](kyyn/root/facts/journals/)
+[`docs/collection.md`](docs/collection.md) · [`docs/wishlist.md`](docs/wishlist.md) · [`docs/recommendations.md`](docs/recommendations.md) · [`notes/preferences.md`](notes/preferences.md) · [`notes/goals.md`](notes/goals.md) · [Kyyn journal assertions](kyyn/root/assertions.jsonl)
 
-_Data lives in `kyyn/root/facts/whiskies/`; run `make kyyn-build` to regenerate._
+_Data lives in `kyyn/root/assertions.jsonl`; run `make kyyn-build` to regenerate._

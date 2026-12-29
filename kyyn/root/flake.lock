@@ -20,20 +20,38 @@
     "kyyn": {
       "inputs": {
         "agentic": "agentic",
+        "mcp": "mcp",
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796583911,
-        "narHash": "sha256-F2xtliV/3qwW2cUKoJHOE7gIDTp84tMKu2brlRdq6C4=",
+        "lastModified": 1798224731,
+        "narHash": "sha256-J//QdyQdp7b2NgnfwDr0VxkGHtdOGuOfvFcKMW3e2Z0=",
         "owner": "drshade",
         "repo": "kyyn-v2",
-        "rev": "a2ca3e83a6515d3f76a231fe220543e3c7778292",
+        "rev": "4d2c03df7f68d614e5a7c9c5132525b16a2c0d5e",
         "type": "github"
       },
       "original": {
         "owner": "drshade",
         "repo": "kyyn-v2",
-        "rev": "a2ca3e83a6515d3f76a231fe220543e3c7778292",
+        "rev": "4d2c03df7f68d614e5a7c9c5132525b16a2c0d5e",
+        "type": "github"
+      }
+    },
+    "mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797587068,
+        "narHash": "sha256-/0k8PGPu+6owOFOlcBYl7gorWNUNb6S6ecCesqbaELA=",
+        "owner": "drshade",
+        "repo": "haskell-mcp",
+        "rev": "7e36bb441b66daee5fd6e0973d23c8dcefa34094",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drshade",
+        "repo": "haskell-mcp",
+        "rev": "7e36bb441b66daee5fd6e0973d23c8dcefa34094",
         "type": "github"
       }
     },

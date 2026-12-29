@@ -1,11 +1,12 @@
 module Catalogue where
 
+import CatalogueData
+import qualified Kyyn.Root as KB
+import Kyyn.Schema (Contract, EntityId, entityKey)
+import Kyyn.Mandate (Caller)
 import Data.Text (Text)
 import GHC.Generics (Generic)
-import Kyyn.Query (Query, readCollection)
-import Kyyn.Schema (Contract, Fact(..), FactId(..))
-import qualified KyynQueryBindings as Bindings
-import Schema (Root, Markdown(..))
+import Schema (Markdown(..))
 import qualified Whisky.Render as Render
 import Whisky.Types (Whisky(..), Tasting(..))
 
@@ -15,9 +16,9 @@ data Mirror = Mirror { path :: Text, body :: Text }
   deriving stock (Generic)
   deriving anyclass (Contract)
 
-mirrors :: Text -> [Fact Markdown] -> [Mirror]
+mirrors :: Text -> [(EntityId, Markdown)] -> [Mirror]
 mirrors folder facts =
-  [Mirror (folder <> "/" <> key <> ".md") document.body | Fact (FactId key) document <- facts]
+  [Mirror (folder <> "/" <> entityKey key <> ".md") document.body | (key, document) <- facts]
 
 data Documents = Documents
   { readme :: Text
@@ -31,17 +32,17 @@ data Documents = Documents
     deriving anyclass (Contract)
 
 -- | Render the four existing catalogue pages from accepted whisky facts.
-catalogue :: Args -> Query Root Documents
-catalogue () = do
-  bottles <- map (\(Fact _ bottle) -> bottle) <$> readCollection Bindings.whiskies
-  refs <- map (\(Fact _ bottle) -> bottle) <$> readCollection Bindings.reference
-  notes <- readCollection Bindings.notes
+catalogue :: Caller -> Args -> KB.Query Documents
+catalogue _ () = do
+  bottles <- map snd <$> catalogueRows
+  refs <- map snd <$> rows KB.reference
+  notes <- rows KB.notes
   pure Documents
     { readme = Render.renderReadme bottles
     , collection = Render.renderCollection bottles
     , wishlist = Render.renderWishlist bottles
     , recommendations = Render.renderRecommendations bottles
     , markdownFiles = mirrors "notes" notes
-    , journalPaths = [path | bottle <- bottles, Just tasting <- [bottle.tasting], Just path <- [tasting.journal]]
+    , journalPaths = [journalPath path | bottle <- bottles, Just tasting <- [bottle.tasting], Just path <- [tasting.journal]]
     , warnings = Render.validate (bottles <> refs)
     }

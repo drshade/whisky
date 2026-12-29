@@ -7,6 +7,7 @@ module Whisky.Render
   , validateReference
   ) where
 
+import Kyyn.Schema (entityKey)
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Fixed (Fixed, E2, showFixed)
@@ -51,7 +52,7 @@ statusLabel = \case
 --   reach the root-relative journal path stored in the data.
 journalLink :: Whisky -> Text
 journalLink w = case w.tasting >>= (.journal) of
-  Just path -> "[notes](../" <> path <> ")"
+  Just path -> "[notes](../journal/" <> entityKey path <> ".md)"
   Nothing -> ""
 
 -- | A markdown table from a header and rows (cells already rendered).
@@ -82,7 +83,7 @@ renderReadme ws =
   T.intercalate "\n"
     [ "# 🥃 Whisky Collection"
     , ""
-    , "> At-a-glance dashboard. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**"
+    , "> At-a-glance dashboard. **Generated from `kyyn/root/assertions.jsonl` — do not edit by hand.**"
     , "> Run `make kyyn-build` to regenerate after changing the data."
     , ""
     , "## Stats"
@@ -106,9 +107,9 @@ renderReadme ws =
     , ""
     , "[`docs/collection.md`](docs/collection.md) · [`docs/wishlist.md`](docs/wishlist.md) · "
         <> "[`docs/recommendations.md`](docs/recommendations.md) · [`notes/preferences.md`](notes/preferences.md) · "
-        <> "[`notes/goals.md`](notes/goals.md) · [Kyyn journal facts](kyyn/root/facts/journals/)"
+        <> "[`notes/goals.md`](notes/goals.md) · [Kyyn journal assertions](kyyn/root/assertions.jsonl)"
     , ""
-    , "_Data lives in `kyyn/root/facts/whiskies/`; run `make kyyn-build` to regenerate._"
+    , "_Data lives in `kyyn/root/assertions.jsonl`; run `make kyyn-build` to regenerate._"
     ]
 
 -- | High-priority buy targets (excludes taste-first), as a short bullet list.
@@ -158,7 +159,7 @@ rankedTable ws =
   where
     summaryOf w = maybe "" (.summary) w.tasting
     nameCell w = case w.tasting >>= (.journal) of
-      Just path -> "[" <> w.name <> "](" <> path <> ")"
+      Just path -> "[" <> w.name <> "](journal/" <> entityKey path <> ".md)"
       Nothing -> w.name
 
 tastingLog :: [Whisky] -> Text
@@ -183,7 +184,7 @@ renderCollection ws =
   in T.intercalate "\n"
        [ "# Collection"
        , ""
-       , "> What I currently own. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**"
+       , "> What I currently own. **Generated from `kyyn/root/assertions.jsonl` — do not edit by hand.**"
        , ""
        , table
            ["Bottle", "Distillery", "Region", "Type", "ABV", "Age", "Status", "Paid", "Bought", "Rating", "Journal"]
@@ -226,7 +227,7 @@ renderWishlist ws =
   in T.intercalate "\n"
        [ "# Wishlist"
        , ""
-       , "> Whiskies to buy or try. **Generated from `kyyn/root/facts/whiskies/` — do not edit by hand.**"
+       , "> Whiskies to buy or try. **Generated from `kyyn/root/assertions.jsonl` — do not edit by hand.**"
        , "> Priority: high · medium · low. 💡 = Claude pick."
        , ""
        , "## Buy targets"
@@ -273,7 +274,7 @@ renderRecommendations ws =
   in T.intercalate "\n"
        ( [ "# Recommendations — Regions & Styles to Explore"
          , ""
-         , "> A curated map of territory to explore, by theme. **Generated from `kyyn/root/facts/whiskies/`"
+         , "> A curated map of territory to explore, by theme. **Generated from `kyyn/root/assertions.jsonl`"
          , "> — do not edit by hand.** Tiers: Entry · Benchmark · Splurge. Find: 🟢 widely stocked ·"
          , "> 🟡 around if you look · 🔴 scarce / allocated."
          , ""

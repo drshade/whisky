@@ -30,7 +30,7 @@ jobs:
             extra-substituters = https://kyyn.cachix.org
             extra-trusted-public-keys = kyyn.cachix.org-1:MJy1+uDpHuKF14fpHa11wm5CU07WLL0VQ1lrJV1SIBk=
       - name: Install cached Kyyn host
-        run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
+        run: nix profile install --max-jobs 0 github:drshade/kyyn-v2/4d2c03df7f68d614e5a7c9c5132525b16a2c0d5e#kyyn
       - name: Generate and verify Markdown
         run: |
           make build

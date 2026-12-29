@@ -1,30 +1,28 @@
+{-# LANGUAGE DataKinds #-}
 module Schema where
 
 import Data.Text (Text)
 import GHC.Generics (Generic)
 import Kyyn.Schema
+import Numeric.Natural (Natural)
 import Whisky.Types (Whisky)
 
--- IDs are Markdown filename stems within the respective collection.
 data Markdown = Markdown { body :: Text }
   deriving stock (Eq, Show, Generic)
   deriving anyclass (Contract)
 
-data Root = Root
-  { whiskies :: [Fact Whisky]
-  , reference :: [Fact Whisky]
-  , journals :: [Fact Markdown]
-  , notes :: [Fact Markdown]
-  } deriving stock (Eq, Show, Generic)
-    deriving anyclass (Contract)
+whiskies, reference :: AttributeDecl 'One Whisky
+whiskies = attribute "whiskies"
+reference = attribute "reference"
 
-metadata :: SchemaMetadata
+journals, notes :: AttributeDecl 'One Markdown
+journals = attribute "journals"
+notes = attribute "notes"
+
+-- The original catalogue uses insertion order for tied scores and tables.
+cataloguePosition :: AttributeDecl 'One Natural
+cataloguePosition = attribute "cataloguePosition"
+
+metadata, emptyMetadata :: SchemaMetadata
 metadata = SchemaMetadata [] []
-  [ CollectionDecl "whiskies" "whiskies" []
-  , CollectionDecl "reference" "reference" []
-  , CollectionDecl "journals" "journals" []
-  , CollectionDecl "notes" "notes" []
-  ]
-
-emptyMetadata :: SchemaMetadata
-emptyMetadata = SchemaMetadata [] [] []
+emptyMetadata = metadata

@@ -2,13 +2,9 @@
 
 The accepted Kyyn root is the source of truth:
 
-- `root/facts/whiskies/`: catalogue bottles and their ownership, tasting,
-  wishlist and recommendation facets.
-- `root/facts/reference/`: facts-only reference bottles.
-- `root/facts/journals/` and `root/facts/notes/`: Markdown bodies as typed
-  facts. The journal has no Markdown mirror folder. Tasting links in the
-  GitHub catalogue point to the matching entries in the public journal. `notes/` remains a
-  generated mirror.
+- `root/assertions.jsonl` holds the typed whisky, reference, journal and note attributes. Entity keys preserve bottle IDs and document filename stems. A tasting references its journal by entity ID.
+- `cataloguePosition` preserves the original bottle insertion order, including tie ordering. Bottles without a position follow positioned bottles in entity-key order.
+- Markdown under `notes/` is generated. The journal view serves the original journal bodies.
 - `root/src/`: the schema, validator, queries and catalogue rendering.
 - `root/views/`: the collection, wishlist and journal browser views.
 
@@ -16,7 +12,7 @@ Install Nix with flakes and [Kyyn's signed cache](https://kyyn.io/#install),
 then install the same Kyyn revision used by CI:
 
 ```sh
-nix profile install github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292#kyyn
+nix profile install github:drshade/kyyn-v2/4d2c03df7f68d614e5a7c9c5132525b16a2c0d5e#kyyn
 ```
 
 From the repository root, `make build` regenerates the four catalogue

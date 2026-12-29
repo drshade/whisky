@@ -56,17 +56,8 @@ def main():
         if not re.fullmatch(r"journal/[a-zA-Z0-9_-]+\.md", path):
             raise SystemExit(f"Invalid tasting journal reference: {path}")
         key = Path(path).stem
-        names = [key] if key == key.lower() and key != "index" else []
-        names.append("~" + key.encode().hex())
-        for name in names:
-            target = f"kyyn/root/facts/journals/{name}.dhall"
-            if (REPO / target).is_file():
-                journal_targets[path] = (
-                    SITE_URL + "journal/?" + urlencode({"entry": key})
-                )
-                break
-        else:
-            raise SystemExit(f"Unknown tasting journal fact: {path}")
+        # The root validator checks every tasting reference against the journal attribute.
+        journal_targets[path] = SITE_URL + "journal/?" + urlencode({"entry": key})
     if (REPO / "journal").exists():
         raise SystemExit("Remove the old generated journal directory before building.")
     existing = {p.relative_to(REPO).as_posix() for p in (REPO / "notes").glob("*.md")}

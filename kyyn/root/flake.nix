@@ -1,6 +1,6 @@
 {
   description = "Whisky catalogue Kyyn guest";
-  inputs.kyyn.url = "github:drshade/kyyn-v2/a2ca3e83a6515d3f76a231fe220543e3c7778292";
+  inputs.kyyn.url = "github:drshade/kyyn-v2/4d2c03df7f68d614e5a7c9c5132525b16a2c0d5e";
   outputs = { self, kyyn }: {
     packages = builtins.listToAttrs (map (system: {
       name = system;
