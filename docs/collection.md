@@ -25,10 +25,11 @@
 | Baby Jane | Widow Jane | USA | Bourbon | 45.5% | NAS | open |  |  | 80* | [notes](https://drshade.github.io/whisky/journal/?entry=2026-05-29-widow-jane-baby-jane) |
 | Woodford Double Oaked | Woodford Reserve | Kentucky | Bourbon | 45.2% | NAS | open |  |  | 84 | [notes](https://drshade.github.io/whisky/journal/?entry=2026-05-29-woodford-double-oaked) |
 | Fettercairn 12 | Fettercairn | Highland | Single malt | 40% | 12 | open |  |  | — |  |
+| Nikka Coffey Malt | Nikka | Japan | Single grain | 45% | NAS | open |  |  | — |  |
 
 ## Summary
 
-- **Owned:** 21 bottles — 21 open, 0 sealed
-- **By style:** 10 Single malt · 1 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
-- **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 4 Highland · 2 Campbeltown · 1 Japan · 2 Canada · 1 Ireland · 1 USA
-- **Tasted & rated:** 19 / 21
+- **Owned:** 22 bottles — 22 open, 0 sealed
+- **By style:** 10 Single malt · 2 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
+- **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 4 Highland · 2 Campbeltown · 2 Japan · 2 Canada · 1 Ireland · 1 USA
+- **Tasted & rated:** 19 / 22

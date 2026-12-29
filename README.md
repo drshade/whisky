@@ -7,10 +7,10 @@
 
 ## Stats
 
-- **Owned:** 21 bottles — 21 open, 0 sealed
-- **By style:** 10 Single malt · 1 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
-- **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 4 Highland · 2 Campbeltown · 1 Japan · 2 Canada · 1 Ireland · 1 USA
-- **Tasted & rated:** 19 / 21
+- **Owned:** 22 bottles — 22 open, 0 sealed
+- **By style:** 10 Single malt · 2 Single grain · 5 Bourbon · 1 Blended malt · 1 Blended grain · 3 Blend
+- **By region:** 2 Islay · 2 South Africa · 4 Kentucky · 2 Scotland (blend) · 4 Highland · 2 Campbeltown · 2 Japan · 2 Canada · 1 Ireland · 1 USA
+- **Tasted & rated:** 19 / 22
 
 ## Ranked collection
 
@@ -37,6 +37,7 @@
 | 19 | Wayne Gretzky No. 99 Red Cask | Canada | 65 | cheap and fiery, no real flavour notes — young, unmatured base overwhelms any character; possibly better as a mixer |
 | — | West Cork Maritime Release 10 Sherry Cask | Ireland | — | not yet tasted |
 | — | Fettercairn 12 | Highland | — | not yet tasted |
+| — | Nikka Coffey Malt | Japan | — | not yet tasted |
 
 ## Tasting log — everything tasted
 
