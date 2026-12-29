@@ -31,11 +31,38 @@ jobs:
           for query in catalogue collection wishlist journal; do
             "$KYYN" --kb kyyn --json root query execute "$query" | jq -S '.result' > "$RUNNER_TEMP/$query.old"
           done
+          python3 - <<'OLD'
+          import json, os, pathlib, subprocess
+          def read(*args):
+              return json.loads(subprocess.check_output([os.environ["KYYN"], "--kb","kyyn","--json","root",*args]))["result"]
+          data = {}
+          for group in ["whiskies","reference","journals","notes"]:
+              keys = [r["id"] for r in read("fact","list",group)["facts"]]
+              data[group] = {k:read("fact","show",group,k)["value"] for k in keys}
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"old-data.json").write_text(json.dumps(data))
+          OLD
           gzip -dc .github/whisky-migration.patch.gz | git apply --index
           git commit -qm 'Verify candidate'
           export KYYN="$new/bin/kyyn-v2"
           make build
           make verify
+          python3 - <<'NEW'
+          import json, os, pathlib, subprocess
+          before=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"old-data.json").read_text())
+          def read(*args):
+              return json.loads(subprocess.check_output([os.environ["KYYN"], "--kb","kyyn","--json","root",*args]))["result"]
+          for group,records in before.items():
+              ids=[r["entity"] for r in read("assertion","list",group)["assertions"]]
+              assert sorted(ids)==sorted(records), group
+              for key in ids:
+                  value=read("assertion","show",group,key)["assertions"][0]["value"]
+                  if group in ["whiskies","reference"] and value["tasting"]["tag"]=="Some":
+                      ref=value["tasting"]["value"]["journal"]
+                      if ref["tag"]=="Some":
+                          ref["value"]="journal/"+ref["value"]+".md"
+                  assert value==records[key], (group,key)
+              print(group,len(ids),"complete host-decoded records matched")
+          NEW
           make kyyn-collection-pages
           for query in catalogue collection wishlist journal; do
             "$KYYN" --kb kyyn --json root query execute "$query" | jq -S '.result' > "$RUNNER_TEMP/$query.new"
@@ -46,6 +73,9 @@ jobs:
           import difflib, json, sys
           prefix = sys.argv[1]
           a,b = [json.load(open(prefix+ext)) for ext in [".old",".new"]]
+          if isinstance(a,dict) and "context" in a and "context" in b:
+              for obj in [a,b]:
+                  assert obj["context"].pop("revision") and obj["context"].get("evolution") is None
           if a != b:
               for key in a if isinstance(a,dict) else ["rows"]:
                   x,y=(a[key],b[key]) if isinstance(a,dict) else (a,b)
